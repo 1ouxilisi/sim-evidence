@@ -1,0 +1,32 @@
+name: sync-from-gitee
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - '.github/workflows/sync-from-gitee.yml'
+
+permissions:
+  contents: write
+
+jobs:
+  sync:
+    if: github.repository == '1ouxilisi/sim-evidence'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Mirror from Gitee public repo
+        run: |
+          if [ -d sim_evidence ]; then
+            echo "already mirrored; nothing to do"
+            exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git remote add gitee https://gitee.com/beyond-invincibility/sim-evidence.git
+          git fetch --depth=1 gitee master
+          git checkout gitee/master -- .
+          git add -A
+          git commit -m "Mirror sim-evidence v7.13 from Gitee (372 files, 554 tests)"
+          git push origin main
