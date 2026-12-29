@@ -1,0 +1,52 @@
+{
+  "id": "urban_follow_autopilot",
+  "name": "城市主干道·反应式跟车（TM 接管 NPC）",
+  "description": "自车 45 km/h 跟随前车，前车由 Traffic Manager 接管，会对自车的行为做出反应（减速、保持车距）。用于验证工具在反应式交通下的判定，而不是脚本回放。",
+  "road": {
+    "type": "urban",
+    "lanes": 3,
+    "speed_limit_kmh": 50,
+    "curvature": 0.0,
+    "carla_map": "Town05",
+    "npc_mode": "autopilot"
+  },
+  "weather": {
+    "condition": "clear",
+    "friction": 0.85,
+    "visibility_m": 10000
+  },
+  "ego": {
+    "s0": 0,
+    "v0": 12.5,
+    "desired_speed": 12.5,
+    "time_gap": 1.4,
+    "min_gap": 2.0,
+    "a_max": 2.8,
+    "b_comfort": 3.0
+  },
+  "actors": [
+    {
+      "id": "lead_tm",
+      "role": "lead",
+      "s0": 30.0,
+      "v0": 10.5,
+      "length": 4.6,
+      "lane": 0
+    }
+  ],
+  "duration": 10.0,
+  "dt": 0.05,
+  "tags": [
+    "urban",
+    "follow",
+    "reactive"
+  ],
+  "source": {
+    "type": "constructed",
+    "ref": "城市跟车工况",
+    "note": "NPC 由 TM 接管，非固定轨迹"
+  },
+  "standards": [
+    "T47025-F11-01"
+  ]
+}

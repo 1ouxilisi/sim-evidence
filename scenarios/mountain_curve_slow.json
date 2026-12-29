@@ -1,0 +1,55 @@
+{
+  "id": "mountain_curve_slow",
+  "name": "山区连续弯道·雾天·慢车遮挡",
+  "description": "自车沿山地双车道弯道（R≈120 m）巡航，前车以 18 km/h 慢速同车道行驶。晴好天气、能见度良好，用于验证弯道内的路线投影距离计算与跟车稳定性。对应 GB/T 47025 表1 序号 28（F.2 弯道前方车辆切入）。",
+  "road": {
+    "type": "mountain",
+    "lanes": 2,
+    "speed_limit_kmh": 40,
+    "curvature": 0.0083,
+    "carla_map": "Town05"
+  },
+  "weather": {
+    "condition": "clear",
+    "friction": 0.85,
+    "visibility_m": 10000
+  },
+  "ego": {
+    "s0": 0,
+    "v0": 11.1,
+    "desired_speed": 11.1,
+    "time_gap": 1.5,
+    "min_gap": 2.5,
+    "a_max": 2.6,
+    "b_comfort": 2.8,
+    "param_space": {
+      "friction": null
+    }
+  },
+  "actors": [
+    {
+      "id": "slow_01",
+      "role": "lead",
+      "s0": 55.0,
+      "v0": 5.0,
+      "length": 4.6,
+      "lane": 0
+    }
+  ],
+  "duration": 12.0,
+  "dt": 0.05,
+  "tags": [
+    "mountain",
+    "curve",
+    "low_speed",
+    "clear"
+  ],
+  "source": {
+    "type": "field",
+    "ref": "德宏-陇川盘山路段",
+    "note": "弯道半径与视距按现场测量估算"
+  },
+  "standards": [
+    "T47025-F2-01"
+  ]
+}

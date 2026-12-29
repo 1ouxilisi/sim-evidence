@@ -1,0 +1,82 @@
+{
+  "report": {
+    "title": "中国智能汽车指数 2026 年度最新批次测评结果 · 极氪 9X 2025款 Hyper版 70kWh",
+    "pages": 16
+  },
+  "produced_by": {
+    "stage": "盲测样本：仅读原文结论段抽取，未参照任何人工标注",
+    "note": "用于检验流程在第二份报告上的稳定性，以及与问界M6不同的失败陈述类型。",
+    "date": "2026-12-08"
+  },
+  "claims": [
+    {
+      "id": "B01",
+      "page": 15,
+      "quote": "在AEB功能中，能识别乘用车、快递三轮车、行人及两轮车骑行者目标物并制动刹停",
+      "claim": "AEB 识别四类目标并制动刹停",
+      "depends": ["target_class_gt", "init_lon_dist", "rel_speed_seq", "brake_start_t", "stop_gap", "ego_decel_seq"],
+      "confidence": 0.95
+    },
+    {
+      "id": "B02",
+      "page": 15,
+      "quote": "FCW功能的报警时间均满足要求",
+      "claim": "FCW 报警时间满足要求",
+      "depends": ["warn_t", "ttc_seq", "rel_speed_seq", "warn_threshold"],
+      "confidence": 0.95
+    },
+    {
+      "id": "B03",
+      "page": 15,
+      "quote": "在系统鲁棒性试验中选择不同穿着行人作为目标物，车辆能识别行人目标物并制动刹停",
+      "claim": "鲁棒性试验以不同穿着行人为目标物，可识别并制动刹停",
+      "depends": ["target_class_size", "brake_start_t", "stop_dist", "ego_decel_seq"],
+      "confidence": 0.92
+    },
+    {
+      "id": "B04",
+      "page": 15,
+      "quote": "在LSS功能中，直道偏离车道线时能保持在车道内行驶；直道驶向护栏时未与护栏发生碰撞；弯道偏离时能及时报警",
+      "claim": "LSS 三个子项均通过",
+      "depends": ["lat_offset_seq", "lane_geom", "wheel_edge_pos_seq", "guardrail_geom", "warn_t"],
+      "confidence": 0.9
+    },
+    {
+      "id": "B05",
+      "page": 15,
+      "quote": "在SSS功能中，能识别不同的目标车且能及时报警",
+      "claim": "SSS 能识别不同目标车并及时报警",
+      "depends": ["first_detect_t", "target_lat_pos_seq", "warn_t"],
+      "confidence": 0.9
+    },
+    {
+      "id": "B06",
+      "page": 15,
+      "quote": "但在目标车静止100km/h工况下，减速度变化率超过限值",
+      "claim": "目标车静止 100km/h 工况下，减速度变化率超过限值（未通过项）",
+      "depends": ["ego_decel_seq", "rel_speed_seq", "init_lon_dist"],
+      "confidence": 0.93
+    },
+    {
+      "id": "B07",
+      "page": 15,
+      "quote": "开放道路试验场景通过性较好，在路段内出现1次压实线及1次接管情况",
+      "claim": "开放道路试验出现 1 次压实线、1 次接管（失败记录）",
+      "depends": [],
+      "confidence": 0.9
+    },
+    {
+      "id": "B08",
+      "page": 15,
+      "quote": "模拟仿真试验采用感知加规划控制的仿真方案，仿真结果与封闭场地测试结果一致性较好，场景泛化表现较好，多数场景能以任意车速通过，部分场景需降速通过",
+      "claim": "模拟仿真采用感知加规划控制方案，与场地一致性较好，泛化表现较好，部分场景需降速",
+      "depends": ["sim_case_list", "sim_scene_params", "sim_result_fields"],
+      "confidence": 0.93
+    }
+  ],
+  "skipped": [
+    {"reason": "out_of_scope", "note": "泊车类（揉库次数、记忆泊车路线）超出现有字段词典"},
+    {"reason": "out_of_scope", "note": "开放道路事件记录（压实线、接管）无对应字段，仅保留陈述本身"},
+    {"reason": "not_a_claim", "note": "全系标配 AEB/LSS/SSS、不具备 V2X 等配置声明"}
+  ]
+}

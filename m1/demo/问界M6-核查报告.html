@@ -1,0 +1,54 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>仿真报告证据链核查</title><style>
+:root{--ink:#1a1d21;--sub:#5f6670;--line:#e3e6ea;--bg:#fbfbfa;--accent:#b03a2e}
+*{box-sizing:border-box}
+body{margin:0;padding:48px 24px;background:var(--bg);color:var(--ink);
+  font:15px/1.75 "Noto Sans CJK SC","PingFang SC","Microsoft YaHei",sans-serif}
+.page{max-width:880px;margin:0 auto;background:#fff;padding:56px 64px 64px;
+  box-shadow:0 1px 3px rgba(0,0,0,.06),0 12px 40px rgba(0,0,0,.05)}
+h1{font-size:26px;letter-spacing:.02em;margin:0 0 6px;font-weight:700}
+h1:after{content:"";display:block;width:56px;height:3px;background:var(--accent);margin:14px 0 26px}
+h2{font-size:17px;margin:38px 0 14px;padding-left:11px;border-left:3px solid var(--accent);
+  font-weight:700;letter-spacing:.01em}
+p{margin:10px 0}
+strong{font-weight:700}
+code{font:13px/1.4 ui-monospace,SFMono-Regular,Menlo,monospace;background:#f2f4f6;
+  padding:1px 5px;border-radius:3px;color:#41474e}
+table{width:100%;border-collapse:collapse;margin:16px 0;font-size:13.5px}
+th,td{border-bottom:1px solid var(--line);padding:9px 10px;text-align:left;vertical-align:top}
+th{background:#f7f8f9;font-weight:600;color:#3c4249;font-size:12.5px;letter-spacing:.03em;
+  border-bottom:1px solid #d7dbe0;white-space:nowrap}
+td:nth-child(1),td:nth-child(2){white-space:nowrap}
+tbody tr:hover{background:#fcfcfb}
+blockquote{margin:14px 0;padding:12px 18px;background:#fdf6f5;border-left:3px solid var(--accent);
+  color:#4a3f3d;font-size:14px}
+.meta{display:flex;flex-wrap:wrap;font-size:13px;color:var(--sub);margin:0 0 8px}
+.meta>div{width:100%;margin:2px 0}
+.meta b{color:var(--ink);font-weight:600}
+.cards{display:flex;margin:22px 0 6px}
+.card{flex:1;border:1px solid var(--line);border-radius:6px;padding:14px 16px;background:#fff;margin-right:10px}
+.card:last-child{margin-right:0}
+.card .n{font-size:30px;font-weight:700;line-height:1.1;letter-spacing:-.02em}
+.card .t{font-size:12px;color:var(--sub);margin-top:5px}
+.card.warn .n{color:var(--accent)}
+ol,ul{padding-left:22px;margin:10px 0}
+li{margin:5px 0}
+@page{size:A4;margin:16mm 15mm}
+@media print{body{background:#fff;padding:0}.page{box-shadow:none;padding:0;max-width:none}
+  h2{page-break-after:avoid}table{page-break-inside:auto}tr{page-break-inside:avoid}}
+</style></head><body><div class="page"><h1>仿真报告证据链核查结果</h1>
+<div class="meta"><div><strong>报告</strong>：问界 M6 2026款 增程 Ultra 四驱版 · 中国智能汽车指数 2026 批次</div><div><strong>数据来源</strong>：问界M6-IVISTA报告.pdf</div><div><strong>报告指纹</strong>：<code>74998bc9c9c290b5</code></div><div><strong>核查时间</strong>：2026-12-08 09:14</div><div><strong>工具</strong>：simcheck 0.1.0 / 字段词典 m2.1</div><div><strong>抽取方式</strong>：预置陈述（人工/已确认）</div></div>
+<h2>结论</h2>
+<p>本报告共核查 <strong>10</strong> 条可检验陈述。其中可复算（L1）<strong>0</strong> 条，部分可复算（L2）<strong>3</strong> 条，不可复算（L3）<strong>6</strong> 条，配置项（L4）<strong>1</strong> 条。</p>
+<p>缺失字段合计 <strong>31</strong> 项，其中帧级时序量 <strong>11</strong> 项——这类量不给，第三方无论如何都算不出结论。</p>
+<blockquote>也就是说：报告给了结论，但没有给出把结论重算一遍所需要的中间数据。</blockquote>
+<h2>一、等级分布</h2>
+<table><thead><tr><th>等级</th><th>含义</th><th>条数</th></tr></thead><tbody><tr><td>L1</td><td>可复算</td><td>0</td></tr><tr><td>L2</td><td>部分可复算</td><td>3</td></tr><tr><td>L3</td><td>不可复算</td><td>6</td></tr><tr><td>L4</td><td>配置项（一次给出即穷尽）</td><td>1</td></tr></tbody></table>
+<h2>二、逐条核查</h2>
+<table><thead><tr><th>编号</th><th>页</th><th>陈述</th><th>依赖量</th><th>已给出</th><th>覆盖率</th><th>等级</th></tr></thead><tbody><tr><td>A01</td><td>15</td><td>AEB 能识别乘用车、快递三轮车、行人、两轮车骑行者四类目标并制动刹停</td><td>6</td><td>0</td><td>0%</td><td>L3</td></tr><tr><td>A02</td><td>15</td><td>FCW 的报警时间均满足要求</td><td>4</td><td>0</td><td>0%</td><td>L3</td></tr><tr><td>A03</td><td>15</td><td>鲁棒性项下以瓦楞纸箱为目标物，车辆能识别并制动刹停</td><td>4</td><td>0</td><td>0%</td><td>L3</td></tr><tr><td>A04</td><td>15</td><td>LSS 在直道保持、驶向护栏不碰撞、弯道偏离报警三个子项上均通过</td><td>5</td><td>0</td><td>0%</td><td>L3</td></tr><tr><td>A05</td><td>15</td><td>SSS 对目标车识别较早且报警及时</td><td>3</td><td>0</td><td>0%</td><td>L3</td></tr><tr><td>A06</td><td>5</td><td>主动安全三项得分为 AEB 97/97、LSS 21/21、SSS 12/12</td><td>3</td><td>1</td><td>33%</td><td>L2</td></tr><tr><td>A07</td><td>8</td><td>领航驾驶辅助的模拟仿真支柱得 9.0 分（满分 10）</td><td>4</td><td>1</td><td>25%</td><td>L2</td></tr><tr><td>A08</td><td>8</td><td>领航驾驶辅助（高速公路）总分 109.0 分（满分 110），由场地 100、道路 100…</td><td>2</td><td>1</td><td>50%</td><td>L2</td></tr><tr><td>A09</td><td>1</td><td>传感器配置为摄像头 11、激光雷达 2、毫米波雷达 5、超声波雷达 14；系统版本 Har…</td><td>3</td><td>3</td><td>100%</td><td>L4</td></tr><tr><td>A10</td><td>15</td><td>模拟仿真采用规划控制方案，结果与封闭场地一致性较好，场景泛化表现优秀</td><td>3</td><td>0</td><td>0%</td><td>L3</td></tr></tbody></table>
+<h2>三、最常缺的量</h2>
+<table><thead><tr><th>缺失字段</th><th>涉及陈述数</th></tr></thead><tbody><tr><td>报警触发时刻</td><td>3</td></tr><tr><td>相对速度序列</td><td>2</td></tr><tr><td>制动起始时刻</td><td>2</td></tr><tr><td>自车减速度序列</td><td>2</td></tr><tr><td>评分细则版本</td><td>2</td></tr><tr><td>仿真用例清单</td><td>2</td></tr><tr><td>仿真场景参数</td><td>2</td></tr><tr><td>仿真结果字段</td><td>2</td></tr><tr><td>目标类别与真值标签</td><td>1</td></tr><tr><td>初始纵向距离</td><td>1</td></tr></tbody></table>
+<h2>四、判定依据（摘录）</h2>
+<p>「已给出」不是听报告自己说，是在原文里找到词和数字。以下为命中的原文片段：</p>
+<table><thead><tr><th>陈述</th><th>字段 key</th><th>原文片段</th></tr></thead><tbody><tr><td>A06</td><td><code>case_score</code></td><td>分 Score:97 points Score:21</td></tr><tr><td>A07</td><td><code>pillar_scores</code></td><td>开放道路 ⟷ 100分</td></tr><tr><td>A08</td><td><code>pillar_scores</code></td><td>开放道路 ⟷ 100分</td></tr><tr><td>A09</td><td><code>sensor_set</code></td><td>摄像头 Camera 2 系统版本 激光雷达 Harmony</td></tr><tr><td>A09</td><td><code>sys_version</code></td><td>系统版本 激光雷达 HarmonyOS 4.3.</td></tr><tr><td>A09</td><td><code>vin_date</code></td><td>车辆识别代号 LM8F7J4A7TC061241 1</td></tr></tbody></table>
+<h2>说明</h2>
+<ol><li>本核查只回答一个问题：<strong>报告给出的数据，第三方能不能复算出来</strong>。</li><li>不判断仿真模型准不准，不判断测试是否合规，不出任何合规结论。</li><li>等级口径依 GB/T 47025 附录 F.4.4：全部依赖量给出为可复算，部分给出为部分可复算，    一个都没给出为不可复算；纯静态配置一次给出即穷尽，单列为 L4。</li><li>每条判定的原文片段见上表，可逐条回查。</li></ol></div></body></html>

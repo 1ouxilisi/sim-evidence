@@ -1,0 +1,411 @@
+{
+  "version": "m2.2",
+  "note": "字段词典（白名单）。模型只能从这里选 key；provided 判定用 probes（贴近报告实际写法的探测词）。m2.1 增补 threshold_rule（判定阈值）与 scenario_id（场景编号），让「减速度超限」这类负面陈述有可核对的落脚点。 m2.2 增补 pass_speed：传祺 M8 是四份报告里唯一给出具体通过车速的。",
+  "kinds": {
+    "frame": "帧级时序量：必须沿时间轴逐帧给出，第三方才可能重算",
+    "scalar": "单次事件的标量：时刻、极值、距离、得分，给出后可作为中间量核对",
+    "config": "静态配置：一次给出即穷尽"
+  },
+  "fields": [
+    {
+      "key": "target_class_gt",
+      "zh": "目标类别与真值标签",
+      "kind": "frame",
+      "synonyms": [
+        "目标类型",
+        "真值标签",
+        "目标物类别"
+      ],
+      "probes": [
+        "目标物",
+        "真值标签"
+      ]
+    },
+    {
+      "key": "rel_speed_seq",
+      "zh": "相对速度序列",
+      "kind": "frame",
+      "synonyms": [
+        "相对车速曲线",
+        "速度差序列"
+      ],
+      "probes": [
+        "相对速度",
+        "相对车速"
+      ]
+    },
+    {
+      "key": "ego_decel_seq",
+      "zh": "自车减速度序列",
+      "kind": "frame",
+      "synonyms": [
+        "减速度曲线",
+        "制动减速度"
+      ],
+      "probes": [
+        "减速度",
+        "制动减速度"
+      ]
+    },
+    {
+      "key": "ttc_seq",
+      "zh": "TTC 序列",
+      "kind": "frame",
+      "synonyms": [
+        "碰撞时间序列",
+        "TTC曲线"
+      ],
+      "probes": [
+        "TTC",
+        "碰撞时间"
+      ]
+    },
+    {
+      "key": "lat_offset_seq",
+      "zh": "横向偏移序列",
+      "kind": "frame",
+      "synonyms": [
+        "横向位置曲线",
+        "偏离量序列"
+      ],
+      "probes": [
+        "横向偏移",
+        "横向位置"
+      ]
+    },
+    {
+      "key": "wheel_edge_pos_seq",
+      "zh": "车轮外沿位置序列",
+      "kind": "frame",
+      "synonyms": [
+        "车轮位置曲线"
+      ],
+      "probes": [
+        "车轮外沿",
+        "车轮位置"
+      ]
+    },
+    {
+      "key": "target_lat_pos_seq",
+      "zh": "目标横向位置序列",
+      "kind": "frame",
+      "synonyms": [
+        "目标横向轨迹"
+      ],
+      "probes": [
+        "目标横向",
+        "横向轨迹"
+      ]
+    },
+    {
+      "key": "sim_result_fields",
+      "zh": "仿真结果字段",
+      "kind": "frame",
+      "synonyms": [
+        "仿真输出",
+        "仿真结果数据"
+      ],
+      "probes": [
+        "仿真结果",
+        "仿真输出",
+        "仿真数据"
+      ]
+    },
+    {
+      "key": "init_lon_dist",
+      "zh": "初始纵向距离",
+      "kind": "scalar",
+      "synonyms": [
+        "初始车距"
+      ],
+      "probes": [
+        "初始距离",
+        "初始车距"
+      ]
+    },
+    {
+      "key": "brake_start_t",
+      "zh": "制动起始时刻",
+      "kind": "scalar",
+      "synonyms": [
+        "制动开始时间",
+        "刹车时刻"
+      ],
+      "probes": [
+        "制动起始",
+        "制动时刻",
+        "刹车时刻"
+      ]
+    },
+    {
+      "key": "stop_gap",
+      "zh": "停车时与前车间距",
+      "kind": "scalar",
+      "synonyms": [
+        "停车距离余量",
+        "停车间距"
+      ],
+      "probes": [
+        "停车间距",
+        "停止间距",
+        "停车时距"
+      ]
+    },
+    {
+      "key": "stop_dist",
+      "zh": "停车距离",
+      "kind": "scalar",
+      "synonyms": [
+        "制动距离"
+      ],
+      "probes": [
+        "停车距离",
+        "制动距离"
+      ]
+    },
+    {
+      "key": "warn_t",
+      "zh": "报警触发时刻",
+      "kind": "scalar",
+      "synonyms": [
+        "报警时间",
+        "预警时刻"
+      ],
+      "probes": [
+        "报警时间",
+        "报警时刻",
+        "预警时刻"
+      ]
+    },
+    {
+      "key": "warn_threshold",
+      "zh": "工况规定的报警阈值",
+      "kind": "scalar",
+      "synonyms": [
+        "报警门限",
+        "TTC阈值"
+      ],
+      "probes": [
+        "报警阈值",
+        "报警门限",
+        "TTC阈值"
+      ]
+    },
+    {
+      "key": "target_class_size",
+      "zh": "目标物类别与尺寸",
+      "kind": "scalar",
+      "synonyms": [
+        "目标物规格"
+      ],
+      "probes": [
+        "目标物尺寸",
+        "目标物规格"
+      ]
+    },
+    {
+      "key": "first_detect_t",
+      "zh": "目标首次检出时刻",
+      "kind": "scalar",
+      "synonyms": [
+        "首次识别时间"
+      ],
+      "probes": [
+        "首次识别",
+        "首次检出"
+      ]
+    },
+    {
+      "key": "case_score",
+      "zh": "单工况得分",
+      "kind": "scalar",
+      "synonyms": [
+        "工况得分"
+      ],
+      "probes": [
+        "分 Score",
+        "Score:"
+      ]
+    },
+    {
+      "key": "deduction",
+      "zh": "扣分项与扣分依据",
+      "kind": "scalar",
+      "synonyms": [
+        "扣分明细"
+      ],
+      "probes": [
+        "扣分",
+        "失分"
+      ]
+    },
+    {
+      "key": "pillar_scores",
+      "zh": "三支柱各自得分",
+      "kind": "scalar",
+      "synonyms": [
+        "场地/道路/仿真得分"
+      ],
+      "probes": [
+        "封闭场地",
+        "开放道路",
+        "模拟仿真"
+      ]
+    },
+    {
+      "key": "lane_geom",
+      "zh": "车道边界与车道宽度",
+      "kind": "config",
+      "synonyms": [
+        "车道线参数"
+      ],
+      "probes": [
+        "车道宽度",
+        "车道线宽度",
+        "车道边界"
+      ]
+    },
+    {
+      "key": "guardrail_geom",
+      "zh": "护栏几何",
+      "kind": "config",
+      "synonyms": [
+        "护栏参数"
+      ],
+      "probes": [
+        "护栏高度",
+        "护栏尺寸",
+        "护栏几何"
+      ]
+    },
+    {
+      "key": "rule_version",
+      "zh": "评分细则版本",
+      "kind": "config",
+      "synonyms": [
+        "规程版本"
+      ],
+      "probes": [
+        "测评规程",
+        "评分细则",
+        "规程版本",
+        "C-ICAP"
+      ]
+    },
+    {
+      "key": "sim_case_list",
+      "zh": "仿真用例清单",
+      "kind": "config",
+      "synonyms": [
+        "用例列表",
+        "测试用例清单"
+      ],
+      "probes": [
+        "用例清单",
+        "场景清单",
+        "测试用例"
+      ]
+    },
+    {
+      "key": "sim_scene_params",
+      "zh": "仿真场景参数",
+      "kind": "config",
+      "synonyms": [
+        "场景配置"
+      ],
+      "probes": [
+        "场景参数",
+        "工况参数",
+        "初始车速"
+      ]
+    },
+    {
+      "key": "sensor_set",
+      "zh": "传感器类型与数量",
+      "kind": "config",
+      "synonyms": [
+        "传感器配置"
+      ],
+      "probes": [
+        "摄像头 Camera",
+        "激光雷达 Laser",
+        "毫米波雷达 Millimeter",
+        "超声波雷达 Ultrasonic"
+      ]
+    },
+    {
+      "key": "sys_version",
+      "zh": "系统版本号",
+      "kind": "config",
+      "synonyms": [
+        "软件版本"
+      ],
+      "probes": [
+        "系统版本",
+        "System Version",
+        "HarmonyOS"
+      ]
+    },
+    {
+      "key": "vin_date",
+      "zh": "VIN 与生产日期",
+      "kind": "config",
+      "synonyms": [
+        "车辆识别代号",
+        "生产日期"
+      ],
+      "probes": [
+        "车辆识别代号",
+        "VIN",
+        "制造年月"
+      ]
+    },
+    {
+      "key": "threshold_rule",
+      "zh": "判定阈值与依据",
+      "kind": "config",
+      "synonyms": [
+        "通过判据",
+        "限值",
+        "合格线"
+      ],
+      "probes": [
+        "限值",
+        "阈值",
+        "不得超过",
+        "不大于",
+        "通过判据",
+        "合格标准"
+      ]
+    },
+    {
+      "key": "scenario_id",
+      "zh": "场景编号与版本",
+      "kind": "config",
+      "synonyms": [
+        "用例编号",
+        "场景ID"
+      ],
+      "probes": [
+        "场景编号",
+        "用例编号",
+        "Case ID",
+        "场景名称"
+      ]
+    },
+    {
+      "key": "pass_speed",
+      "zh": "通过车速/工况车速",
+      "kind": "scalar",
+      "synonyms": [
+        "测试车速",
+        "工况车速"
+      ],
+      "probes": [
+        "通过车速",
+        "测试车速",
+        "工况车速"
+      ]
+    }
+  ]
+}

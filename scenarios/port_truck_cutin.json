@@ -1,0 +1,55 @@
+{
+  "id": "port_truck_cutin",
+  "name": "口岸货车队列·低速大车切入",
+  "description": "边境口岸路段，货车队列缓行，一辆长 12 米的大车从右侧匝道低速并入自车车道。车长大、遮挡久、相对速度差大，是东部城市数据里稀缺的边界工况。",
+  "road": {
+    "type": "port",
+    "lanes": 2,
+    "speed_limit_kmh": 40,
+    "curvature": 0.0
+  },
+  "weather": {
+    "condition": "overcast",
+    "friction": 0.8,
+    "visibility_m": 5000
+  },
+  "ego": {
+    "s0": 0,
+    "v0": 11.1,
+    "desired_speed": 11.1,
+    "time_gap": 1.5,
+    "min_gap": 2.5,
+    "a_max": 2.6,
+    "b_comfort": 3.0
+  },
+  "actors": [
+    {
+      "id": "truck_01",
+      "role": "cutin",
+      "s0": 30.0,
+      "v0": 7.0,
+      "length": 12.0,
+      "width": 2.5,
+      "lane": -1,
+      "lane_change_at": 2.0,
+      "lane_change_duration": 2.2
+    }
+  ],
+  "duration": 10.0,
+  "dt": 0.05,
+  "tags": [
+    "port",
+    "truck",
+    "cutin",
+    "low_speed",
+    "boundary"
+  ],
+  "source": {
+    "type": "field",
+    "ref": "瑞丽口岸货车通道",
+    "note": "大车尺寸按现场车型记录"
+  },
+  "standards": [
+    "T47025-F5-01"
+  ]
+}

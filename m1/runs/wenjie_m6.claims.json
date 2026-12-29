@@ -1,0 +1,101 @@
+{
+  "report": {
+    "title": "中国智能汽车指数 2026 年度最新批次测评结果 · 问界 M6 2026款 增程 Ultra 四驱版",
+    "pages": 16,
+    "sha256_16": "f8ee248edacc58e4"
+  },
+  "produced_by": {
+    "stage": "claim-extraction + field-mapping",
+    "mode": "model-in-the-loop, 只读原文抽取；depends 由模型按字段词典选择",
+    "note": "本文件是 M1 的输入样本：模拟模型抽取结果。pipeline 会在此基础上跑 provided 判定与层级判定。",
+    "date": "2026-12-08"
+  },
+  "claims": [
+    {
+      "id": "A01",
+      "page": 15,
+      "quote": "在AEB功能中，能识别乘用车、快递三轮车、行人及两轮车骑行者目标物并制动刹停",
+      "claim": "AEB 能识别乘用车、快递三轮车、行人、两轮车骑行者四类目标并制动刹停",
+      "depends": ["target_class_gt", "init_lon_dist", "rel_speed_seq", "brake_start_t", "stop_gap", "ego_decel_seq"],
+      "confidence": 0.95
+    },
+    {
+      "id": "A02",
+      "page": 15,
+      "quote": "FCW功能的报警时间均满足要求",
+      "claim": "FCW 的报警时间均满足要求",
+      "depends": ["warn_t", "ttc_seq", "rel_speed_seq", "warn_threshold"],
+      "confidence": 0.95
+    },
+    {
+      "id": "A03",
+      "page": 15,
+      "quote": "系统鲁棒性选取瓦楞纸箱作为目标物，车辆能识别瓦楞纸箱并制动刹停",
+      "claim": "鲁棒性项下以瓦楞纸箱为目标物，车辆能识别并制动刹停",
+      "depends": ["target_class_size", "brake_start_t", "stop_dist", "ego_decel_seq"],
+      "confidence": 0.92
+    },
+    {
+      "id": "A04",
+      "page": 15,
+      "quote": "在LSS功能中，直道偏离车道线时能保持在车道内行驶，直道驶向护栏时未与护栏发生碰撞，弯道偏离时能及时报警",
+      "claim": "LSS 在直道保持、驶向护栏不碰撞、弯道偏离报警三个子项上均通过",
+      "depends": ["lat_offset_seq", "lane_geom", "wheel_edge_pos_seq", "guardrail_geom", "warn_t"],
+      "confidence": 0.9
+    },
+    {
+      "id": "A05",
+      "page": 15,
+      "quote": "在SSS功能中，对目标车识别较早且能及时报警",
+      "claim": "SSS 对目标车识别较早且报警及时",
+      "depends": ["first_detect_t", "target_lat_pos_seq", "warn_t"],
+      "confidence": 0.9
+    },
+    {
+      "id": "A06",
+      "page": 5,
+      "quote": "97分 Score:97 points",
+      "claim": "主动安全三项得分为 AEB 97/97、LSS 21/21、SSS 12/12",
+      "depends": ["case_score", "deduction", "rule_version"],
+      "confidence": 0.88
+    },
+    {
+      "id": "A07",
+      "page": 8,
+      "quote": "9.0分 Score:9.0 points",
+      "claim": "领航驾驶辅助的模拟仿真支柱得 9.0 分（满分 10）",
+      "depends": ["pillar_scores", "sim_case_list", "sim_scene_params", "sim_result_fields"],
+      "confidence": 0.9
+    },
+    {
+      "id": "A08",
+      "page": 8,
+      "quote": "109.0分/99.1%",
+      "claim": "领航驾驶辅助（高速公路）总分 109.0 分（满分 110），由场地 100、道路 100、仿真 9.0 构成",
+      "depends": ["pillar_scores", "rule_version"],
+      "confidence": 0.9
+    },
+    {
+      "id": "A09",
+      "page": 1,
+      "quote": "摄像头 Camera 11",
+      "claim": "传感器配置为摄像头 11、激光雷达 2、毫米波雷达 5、超声波雷达 14；系统版本 HarmonyOS 4.3.1.107；VIN LM8F7J4A7TC061241；制造年月 2026 年 5 月",
+      "depends": ["sensor_set", "sys_version", "vin_date"],
+      "confidence": 0.97
+    },
+    {
+      "id": "A10",
+      "page": 15,
+      "quote": "模拟仿真试验采用规划控制的仿真方案，仿真结果与封闭场地测试结果一致性较好，场景泛化结果表现优秀",
+      "claim": "模拟仿真采用规划控制方案，结果与封闭场地一致性较好，场景泛化表现优秀",
+      "depends": ["sim_case_list", "sim_scene_params", "sim_result_fields"],
+      "confidence": 0.93
+    }
+  ],
+  "skipped": [
+    {"reason": "out_of_scope", "note": "泊车类陈述（车位识别、遥控泊车、记忆泊车）超出当前字段词典覆盖"},
+    {"reason": "out_of_scope", "note": "智能交互类陈述（语音、触屏、乘员监测）超出当前字段词典覆盖"},
+    {"reason": "not_a_claim", "note": "全系标配 AEB/LSS/SSS 属配置声明，无证据链问题"},
+    {"reason": "duplicate", "note": "封闭场地/开放道路场景通过性描述与领航总分重复，取分数条目"}
+  ]
+}

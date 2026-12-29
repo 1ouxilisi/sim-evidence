@@ -1,0 +1,58 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<OpenSCENARIO>
+  <FileHeader revMajor="1" revMinor="2" date="2026-11-22T08:00:00"
+              description="Crossing pedestrian with recorded path" author="vendor-b"/>
+  <RoadNetwork><LogicFile filepath="city_intersection.xodr"/></RoadNetwork>
+  <Entities>
+    <ScenarioObject name="Ego">
+      <Vehicle name="car_ego" vehicleCategory="car">
+        <BoundingBox length="4.6" width="1.8" height="1.5"/>
+        <Performance maxSpeed="30.0" maxAcceleration="3.0" maxDeceleration="8.0"/>
+      </Vehicle>
+    </ScenarioObject>
+    <ScenarioObject name="Ped1">
+      <Pedestrian model="walker" mass="75">
+        <BoundingBox length="0.6" width="0.6" height="1.75"/>
+      </Pedestrian>
+    </ScenarioObject>
+  </Entities>
+  <Storyboard>
+    <Environment name="env"><TimeOfDay absoluteTime="2026-11-22T08:10:00"/>
+      <Weather fractionalCloudCover="0.9" fog="true">
+        <Fog visualRange="60.0"/>
+      </Weather>
+    </Environment>
+    <Init><Actions>
+      <Private entityRef="Ego">
+        <PrivateAction><TeleportAction><Position><WorldPosition x="0" y="0" z="0" h="0"/></Position></TeleportAction></PrivateAction>
+        <PrivateAction><SpeedAction><SpeedActionDynamics dynamicsShape="step" dynamicsDimension="time" value="0"/>
+          <SpeedActionTarget><AbsoluteTargetSpeed value="11.1"/></SpeedActionTarget></SpeedAction></PrivateAction>
+      </Private>
+      <Private entityRef="Ped1">
+        <PrivateAction><TeleportAction><Position><WorldPosition x="30.0" y="8.0" z="0" h="4.71"/></Position></TeleportAction></PrivateAction>
+      </Private>
+    </Actions></Init>
+    <Story name="ped_story"><Act name="act_1">
+      <ManeuverGroup name="mg_ped" maxExecutionCount="1">
+        <Actors><EntityRef entityRef="Ped1"/></Actors>
+        <Maneuver name="walk_across">
+          <Event name="walk" priority="override">
+            <Action name="follow_path">
+              <PrivateAction><FollowTrajectoryAction>
+                <TrajectoryRef name="ped_path"/>
+                <Trajectory followingMode="position"><Polyline>
+                  <Vertex time="0.0"><Position><WorldPosition x="30.0" y="8.0" z="0"/></Position></Vertex>
+                  <Vertex time="3.0"><Position><WorldPosition x="30.0" y="3.5" z="0"/></Position></Vertex>
+                  <Vertex time="6.0"><Position><WorldPosition x="30.0" y="-1.0" z="0"/></Position></Vertex>
+                </Polyline></Trajectory>
+              </FollowTrajectoryAction></PrivateAction>
+            </Action>
+            <StartTrigger><ConditionGroup><Condition name="t1" delay="0" conditionEdge="rising">
+              <ByValueCondition><SimulationTimeCondition value="1.0" rule="greaterThan"/></ByValueCondition>
+            </Condition></ConditionGroup></StartTrigger>
+          </Event>
+        </Maneuver>
+      </ManeuverGroup>
+    </Act></Story>
+  </Storyboard>
+</OpenSCENARIO>

@@ -1,0 +1,54 @@
+# sim-evidence 真机镜像（CARLA 客户端侧）
+#
+# 与根目录那个 Dockerfile 的分工：
+#   根 Dockerfile       —— 只跑 mock 引擎 + 审阅台，~150 MB，客户内网评审用，不需要任何仿真器
+#   本文件              —— 跑 adapter=carla，需要连一台 CARLA 服务（另一个容器或远端）
+#
+# 为什么 base 选 3.10：carla 的官方 wheel 只发到 cp310（PyPI 上 0.9.15 有 cp27/37/38/39/310，
+# 没有 3.11/3.12）。这不是偏好，是硬约束——用 3.12 装 carla 会直接找不到 wheel。
+# 所以工具代码必须保持 3.10 可编译：PEP 701（f-string 里再嵌同类引号）不能用。
+FROM python:3.10-slim
+
+LABEL org.opencontainers.image.title="sim-evidence-carla" \
+      org.opencontainers.image.description="GB/T 47025 仿真证据链 · CARLA 真机适配器" \
+      org.opencontainers.image.licenses="Proprietary"
+
+ENV PYTHONDONTWRITEBYTECODE=1 \
+    PYTHONUNBUFFERED=1 \
+    SIM_EVIDENCE_DATA=/data \
+    CARLA_HOST=carla \
+    CARLA_PORT=2000 \
+    ADS_PORT=9009
+
+WORKDIR /opt/sim-evidence
+
+# 不装 libGL / libglib。理由不是"省空间"，是实测不需要：
+# carla 0.9.15 的轮子是 auditwheel 打的，与图像相关的 libjpeg/libpng/libtiff/lzma/z/jbig
+# 已经随包放进 carla.libs/，剩下的动态依赖只有 libc/libm/libdl/libpthread/libgcc_s/libstdc++，
+# python:3.10-slim 里全都有。实测方式：-S 启动（不加载 site-packages，等价于干净解释器）
+# 下 import carla 成功、Client().get_client_version() 返回 0.9.15。
+RUN pip install --no-cache-dir "carla==0.9.15"
+
+# numpy 只服务 vla / 结构分析那几个子命令，主链路（run/verify/report）不需要。
+# 但少装它，等于让客户在某个子命令上崩一次再去查——20 MB 换掉一个必踩的坑，划算。
+RUN pip install --no-cache-dir "numpy>=1.24,<3"
+
+COPY sim_evidence ./sim_evidence
+COPY scenarios ./scenarios
+COPY rules ./rules
+COPY ads ./ads
+COPY deploy ./deploy
+COPY tools ./tools
+COPY README.md ./
+
+RUN useradd -u 10001 -m -s /usr/sbin/nologin reviewer \
+ && mkdir -p /data/output \
+ && chown -R reviewer:reviewer /data /opt/sim-evidence \
+ && chmod +x /opt/sim-evidence/deploy/carla-smoke.sh
+
+USER 10001:10001
+VOLUME ["/data"]
+
+# 默认动作就是自检：起 ADS、连 CARLA、跑冒烟场景、打印报告路径
+ENTRYPOINT ["/opt/sim-evidence/deploy/carla-smoke.sh"]
+CMD ["--host", "carla", "--port", "2000"]

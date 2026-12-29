@@ -1,0 +1,166 @@
+{
+  "total": 18,
+  "ok": 18,
+  "passed": 10,
+  "failed": 8,
+  "errors": 0,
+  "scenarios": 9,
+  "by_scenario": {
+    "gb47025_f4_case04": {
+      "total": 2,
+      "passed": 0,
+      "error": 0
+    },
+    "highway_lead_brake": {
+      "total": 2,
+      "passed": 2,
+      "error": 0
+    },
+    "mountain_curve_fog": {
+      "total": 2,
+      "passed": 2,
+      "error": 0
+    },
+    "mountain_curve_slow": {
+      "total": 2,
+      "passed": 1,
+      "error": 0
+    },
+    "mountain_fog_stop": {
+      "total": 2,
+      "passed": 0,
+      "error": 0
+    },
+    "port_truck_cutin": {
+      "total": 2,
+      "passed": 1,
+      "error": 0
+    },
+    "urban_cutin_dry": {
+      "total": 2,
+      "passed": 1,
+      "error": 0
+    },
+    "urban_cutin_rain": {
+      "total": 2,
+      "passed": 1,
+      "error": 0
+    },
+    "urban_follow_autopilot": {
+      "total": 2,
+      "passed": 2,
+      "error": 0
+    }
+  },
+  "coverage": {
+    "aeb": [
+      "highway_lead_brake",
+      "urban_cutin_dry",
+      "urban_cutin_rain"
+    ],
+    "boundary": [
+      "port_truck_cutin"
+    ],
+    "clear": [
+      "mountain_curve_slow"
+    ],
+    "curve": [
+      "mountain_curve_fog",
+      "mountain_curve_slow",
+      "mountain_fog_stop"
+    ],
+    "cutin": [
+      "gb47025_f4_case04",
+      "port_truck_cutin",
+      "urban_cutin_dry",
+      "urban_cutin_rain"
+    ],
+    "dry": [
+      "highway_lead_brake",
+      "urban_cutin_dry"
+    ],
+    "f4": [
+      "gb47025_f4_case04"
+    ],
+    "fog": [
+      "mountain_curve_fog",
+      "mountain_fog_stop"
+    ],
+    "follow": [
+      "urban_follow_autopilot"
+    ],
+    "gb47025": [
+      "gb47025_f4_case04"
+    ],
+    "highway": [
+      "highway_lead_brake"
+    ],
+    "lead_brake": [
+      "highway_lead_brake"
+    ],
+    "low_speed": [
+      "mountain_curve_fog",
+      "mountain_curve_slow",
+      "port_truck_cutin"
+    ],
+    "low_visibility": [
+      "mountain_fog_stop"
+    ],
+    "mountain": [
+      "mountain_curve_fog",
+      "mountain_curve_slow",
+      "mountain_fog_stop"
+    ],
+    "mrm": [
+      "mountain_fog_stop"
+    ],
+    "occlusion": [
+      "mountain_curve_fog"
+    ],
+    "port": [
+      "port_truck_cutin"
+    ],
+    "rain": [
+      "urban_cutin_rain"
+    ],
+    "reactive": [
+      "urban_follow_autopilot"
+    ],
+    "truck": [
+      "port_truck_cutin"
+    ],
+    "urban": [
+      "gb47025_f4_case04",
+      "urban_cutin_dry",
+      "urban_cutin_rain",
+      "urban_follow_autopilot"
+    ]
+  },
+  "by_class": {
+    "standard": {
+      "total": 12,
+      "passed": 7,
+      "scenarios": 6
+    },
+    "generalized": {
+      "total": 6,
+      "passed": 3,
+      "scenarios": 3
+    }
+  },
+  "unstable": 0,
+  "spread_cases": 0,
+  "suite": "full",
+  "attribution": {
+    "total": 8,
+    "counts": {
+      "perception": 1,
+      "scenario_limit": 7
+    },
+    "labels": {
+      "perception": "感知时延",
+      "scenario_limit": "场景/阈值极限"
+    },
+    "low_confidence": 0
+  }
+}

@@ -1,0 +1,14 @@
+{
+  "name": "strict",
+  "title": "严格（按“宁可误报”的口径）",
+  "status": "待确认",
+  "source": "工程取值，未引用标准原文数值（GB/T 47025 与 GB 44721 未规定该阈值）",
+  "rationale": "用于定位风险：净距留 0.5 m、TTC 留 2.0 s、减速度按 5.0 m/s²（含乘员舒适裕度）、jerk 15 m/s³。这一档不是标准要求，是用来看“哪些用例其实站在悬崖边”。",
+  "thresholds": {
+    "min_gap_m": 0.5,
+    "ttc_min_s": 2.0,
+    "max_decel_ms2": 5.0,
+    "max_jerk_ms3": 15.0,
+    "mrm_stop_speed": 0.05
+  }
+}

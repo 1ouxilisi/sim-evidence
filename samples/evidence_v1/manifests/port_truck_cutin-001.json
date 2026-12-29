@@ -1,0 +1,33 @@
+{
+  "tool_version": "7.13.0",
+  "adapter": "mock",
+  "scenario": {
+    "id": "port_truck_cutin",
+    "sha256": "86d7d45893c113bc6d84aa0de68a2da6f740df4a409d09d347946b549c38546b",
+    "file": "port_truck_cutin.json"
+  },
+  "case": {
+    "case_id": "port_truck_cutin-001",
+    "params": {
+      "ego_speed_ratio": 1.1,
+      "sensor_delay": 0.2,
+      "friction": 0.8,
+      "cutin_time": 3.5
+    },
+    "seed": 20261204001
+  },
+  "thresholds": {
+    "min_gap_m": 0.2,
+    "ttc_min_s": 1.5,
+    "max_decel_ms2": 6.5,
+    "max_jerk_ms3": 20.0,
+    "mrm_stop_speed": 0.1
+  },
+  "env": {
+    "python": "3.12.11",
+    "platform": "Linux-6.6.95.bck.4-rc6-amd64-x86_64-with-glibc2.35",
+    "machine": "x86_64"
+  },
+  "created_at": "2026-12-07T12:30:58+0800",
+  "run_id": "f5b78917f43be36c"
+}

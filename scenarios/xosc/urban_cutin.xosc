@@ -1,0 +1,55 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<OpenSCENARIO>
+  <FileHeader revMajor="1" revMinor="2" date="2026-11-21T10:00:00"
+              description="Urban cut-in from right lane" author="vendor-a"/>
+  <RoadNetwork><LogicFile filepath="urban_4lane.xodr"/></RoadNetwork>
+  <Entities>
+    <ScenarioObject name="Ego">
+      <Vehicle name="car_ego" vehicleCategory="car">
+        <BoundingBox length="4.6" width="1.8" height="1.5"/>
+        <Performance maxSpeed="45.0" maxAcceleration="3.0" maxDeceleration="8.0"/>
+      </Vehicle>
+    </ScenarioObject>
+    <ScenarioObject name="CutIn">
+      <Vehicle name="car_cutin" vehicleCategory="car">
+        <BoundingBox length="4.6" width="1.85" height="1.5"/>
+        <Performance maxSpeed="45.0" maxAcceleration="3.0" maxDeceleration="7.5"/>
+      </Vehicle>
+    </ScenarioObject>
+  </Entities>
+  <Storyboard>
+    <Init><Actions>
+      <Private entityRef="Ego">
+        <PrivateAction><TeleportAction><Position><WorldPosition x="0.0" y="0.0" z="0" h="0"/></Position></TeleportAction></PrivateAction>
+        <PrivateAction><SpeedAction><SpeedActionDynamics dynamicsShape="step" dynamicsDimension="time" value="0"/>
+          <SpeedActionTarget><AbsoluteTargetSpeed value="16.7"/></SpeedActionTarget></SpeedAction></PrivateAction>
+      </Private>
+      <Private entityRef="CutIn">
+        <PrivateAction><TeleportAction><Position><WorldPosition x="24.0" y="3.4" z="0" h="0"/></Position></TeleportAction></PrivateAction>
+        <PrivateAction><SpeedAction><SpeedActionDynamics dynamicsShape="step" dynamicsDimension="time" value="0"/>
+          <SpeedActionTarget><AbsoluteTargetSpeed value="13.4"/></SpeedActionTarget></SpeedAction></PrivateAction>
+      </Private>
+    </Actions></Init>
+    <Story name="cutin_story"><Act name="act_1">
+      <ManeuverGroup name="mg_cutin" maxExecutionCount="1">
+        <Actors><EntityRef entityRef="CutIn"/></Actors>
+        <Maneuver name="cut_in">
+          <Event name="lc_event" priority="override">
+            <Action name="lane_change_left">
+              <PrivateAction><LaneChangeAction>
+                <LaneChangeActionDynamics dynamicsShape="sinusoidal" dynamicsDimension="time" value="1.3"/>
+                <LaneChangeTarget><RelativeTargetLane entityRef="CutIn" value="-1"/></LaneChangeTarget>
+              </LaneChangeAction></PrivateAction>
+            </Action>
+            <StartTrigger><ConditionGroup><Condition name="t2" delay="0" conditionEdge="rising">
+              <ByValueCondition><SimulationTimeCondition value="2.0" rule="greaterThan"/></ByValueCondition>
+            </Condition></ConditionGroup></StartTrigger>
+          </Event>
+        </Maneuver>
+      </ManeuverGroup>
+    </Act>
+    <StopTrigger><ConditionGroup><Condition name="end"><ByValueCondition>
+      <SimulationTimeCondition value="10.0" rule="greaterThan"/></ByValueCondition></Condition></ConditionGroup></StopTrigger>
+    </Story>
+  </Storyboard>
+</OpenSCENARIO>

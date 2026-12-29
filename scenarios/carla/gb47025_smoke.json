@@ -1,0 +1,62 @@
+{
+  "id": "gb47025_smoke",
+  "name": "冒烟场景（容器自检用，不是试验用例）",
+  "description": "只验证链路：CARLA 起得来、目标车物理驱动、在环 ADS 握得上、条款判得出、报告生得成。时长缩到 12 s、切入提前到 6 s，为的是让一次自检在几分钟内跑完。数值本身没有合规意义，不要拿它当证据引用。",
+  "road": {
+    "type": "urban",
+    "lanes": 2,
+    "speed_limit_kmh": 60,
+    "curvature": 0.0,
+    "carla_map": "Town05",
+    "npc_mode": "physics"
+  },
+  "weather": {
+    "condition": "clear",
+    "friction": 0.85,
+    "visibility_m": 10000
+  },
+  "ego": {
+    "s0": 0,
+    "v0": 11.111,
+    "desired_speed": 11.111,
+    "time_gap": 1.4,
+    "min_gap": 2.0,
+    "a_max": 2.8,
+    "b_comfort": 3.0,
+    "param_space": {
+      "ego_speed_ratio": null,
+      "sensor_delay": null,
+      "friction": null,
+      "cutin_time": null
+    }
+  },
+  "actors": [
+    {
+      "id": "smoke_cutin",
+      "role": "cutin",
+      "s0": 100.0,
+      "v0": 5.556,
+      "length": 4.6,
+      "lane": 1,
+      "lane_change_at": 6.0,
+      "lane_change_duration": 4.0
+    }
+  ],
+  "props": [
+    {
+      "blueprint": "static.prop.trafficcone01",
+      "s": 60.0,
+      "lat": 1.8,
+      "note": "只为让 6.2 d) 有东西可判，不是标定过的布置"
+    }
+  ],
+  "duration": 12.0,
+  "dt": 0.05,
+  "tags": ["carla", "smoke", "physics", "selfcheck"],
+  "source": {
+    "type": "internal",
+    "ref": "容器自检",
+    "note": "由 case04 缩短而来。用途只是证明整条链路能跑通，不用于任何合规结论。"
+  },
+  "standards": []
+}

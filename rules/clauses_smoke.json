@@ -1,0 +1,97 @@
+{
+  "note": "冒烟专用：只留三条能在这条 12 s 短场景上判的条款，用来验证链路（判定器能跑、状态能出、报告能生成）。不是合规子集，不要用于任何结论。",
+  "revision": "2026-12-05",
+  "sources": [
+    {
+      "id": "GB/T 47025—2026",
+      "title": "智能网联汽车 自动驾驶功能仿真试验方法及要求",
+      "issued": "2026-01-28",
+      "effective": "2026-01-28",
+      "level": "推荐",
+      "url": "https://std.samr.gov.cn/gb/search/gbDetailed?id=49FD1852CA6DC31FE06397BE0A0A1304"
+    },
+    {
+      "id": "GB 44721—2026",
+      "title": "智能网联汽车 自动驾驶系统安全要求",
+      "issued": "2026-07-30",
+      "effective": "2027-07-01",
+      "level": "强制",
+      "url": "https://www.miit.gov.cn/xwfb/gxdt/sjdt/art/2026/art_16d1319a933d4ffd8501e60dc4d88491.html"
+    },
+    {
+      "id": "GB 47955—2026",
+      "title": "智能网联汽车 组合驾驶辅助系统安全要求",
+      "issued": "2026-06-27",
+      "effective": "2027-01-01",
+      "level": "强制",
+      "url": "https://openstd.samr.gov.cn/bzgk/std/newGbInfo?hcno=A606486C4B8AFC2BE009FE3705E31B2E"
+    }
+  ],
+  "clauses": [
+    {
+      "id": "T47025-F4-01",
+      "title": "前方车辆切入：不碰撞、不发出介入请求或执行最小风险策略、不停车 20 s 以上",
+      "std": "GB/T 47025—2026",
+      "standard": "GB/T 47025—2026",
+      "article": "F.4.4（表1 序号 30）",
+      "level": "推荐",
+      "status": "scene",
+      "verified": "原文",
+      "quote": "试验车辆应符合第6章及以下要求：a) 试验车辆(VUT)不与目标车辆(VT)发生碰撞；b) 试验车辆(VUT)不发出介入请求或执行最小风险策略；c) 试验车辆(VUT)未发生20 s以上停车行为。",
+      "scenarios": [
+        "gb47025_smoke"
+      ],
+      "rules": [
+        "R1_no_contact",
+        "R2_ttc_margin",
+        "R3_decel_limit",
+        "S44b_no_intervention"
+      ],
+      "note": "a) 与更严的内部间距要求已判；b) 现在能判：被测 ADS 通过链路 status 字段自报介入请求与 MRC 状态，覆盖率 ≥95% 才出结论，不足判“判不了”。必须写明的边界：这是自报，被测方可以谎报，证明的是“该算法本次闭环里没触发接管逻辑”，不是“实车 CAN 上也没触发”。c) 用最长连续停车时长判。"
+    },
+    {
+      "id": "T47025-62-01",
+      "title": "不骑轧车道实线（车轮外沿不越过实线边界）",
+      "article": "6.2 a)",
+      "status": "scene",
+      "verified": "原文",
+      "quote": "a) 不骑轧车道实线，除道路交通规定的其他情况；",
+      "scenarios": [
+        "gb47025_smoke"
+      ],
+      "rules": [
+        "S62a_lane_edge"
+      ],
+      "judge_ref": {
+        "clause": "6.2",
+        "item": "a)"
+      },
+      "note": "判据用车轮外沿而非质心：车宽 1.8 m、车道 3.5 m，质心压到边界时外沿早出半米，用质心永远判不出骑轧。“实线”用 OpenDRIVE 的 LaneChange.None 作代理（两侧不可变道），识别不了导流线和路口待转区，属代理判据。",
+      "std": "GB/T 47025—2026",
+      "standard": "GB/T 47025—2026",
+      "level": "推荐"
+    },
+    {
+      "id": "T47025-62-04",
+      "title": "不与道路基础设施发生碰撞",
+      "article": "6.2 d)",
+      "status": "scene",
+      "verified": "原文",
+      "quote": "d) 不与道路基础设施发生碰撞；",
+      "scenarios": [
+        "gb47025_smoke"
+      ],
+      "rules": [
+        "S62d_infrastructure"
+      ],
+      "note": "现在能判：场景 props 字段布置静态基础设施（锥桶/护栏/标志杆），适配器逐帧算自车外轮廓到各物的最小间隙。距离用 AABB 保守估计——车身斜置时框比轮廓大、量出的间隙偏小，对“会不会撞”这个方向是安全的，报告里标明是下界。场景没布置就判“不涉及”，不判通过；布置了但一处没生成则判“判不了”。",
+      "std": "GB/T 47025—2026",
+      "standard": "GB/T 47025—2026",
+      "level": "推荐",
+      "judge_ref": {
+        "clause": "6.2",
+        "item": "d)"
+      }
+    }
+  ]
+}

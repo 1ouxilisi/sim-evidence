@@ -1,0 +1,75 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<OpenSCENARIO>
+  <FileHeader revMajor="1" revMinor="2" date="2026-11-20T09:00:00"
+              description="Highway ACC lead brake 120km/h" author="vendor-a"/>
+  <ParameterDeclarations>
+    <ParameterDeclaration name="EgoSpeed" parameterType="double" value="33.0"/>
+  </ParameterDeclarations>
+  <RoadNetwork>
+    <LogicFile filepath="highway_3lane.xodr"/>
+  </RoadNetwork>
+  <Entities>
+    <ScenarioObject name="Ego">
+      <Vehicle name="car_ego" vehicleCategory="car">
+        <BoundingBox dimension="2.0" length="4.7" width="1.9" height="1.5"/>
+        <Performance maxSpeed="55.0" maxAcceleration="3.0" maxDeceleration="8.0"/>
+      </Vehicle>
+    </ScenarioObject>
+    <ScenarioObject name="Lead">
+      <Vehicle name="car_lead" vehicleCategory="car">
+        <BoundingBox dimension="2.0" length="4.8" width="1.9" height="1.6"/>
+        <Performance maxSpeed="55.0" maxAcceleration="3.0" maxDeceleration="7.0"/>
+      </Vehicle>
+    </ScenarioObject>
+  </Entities>
+  <Storyboard>
+    <Init>
+      <Actions>
+        <Private entityRef="Ego">
+          <PrivateAction>
+            <TeleportAction><Position><WorldPosition x="0.0" y="0.0" z="0.0" h="0.0"/></Position></TeleportAction>
+          </PrivateAction>
+          <PrivateAction>
+            <SpeedAction><SpeedActionDynamics dynamicsShape="step" dynamicsDimension="time" value="0"/>
+              <SpeedActionTarget><AbsoluteTargetSpeed value="33.0"/></SpeedActionTarget></SpeedAction>
+          </PrivateAction>
+        </Private>
+        <Private entityRef="Lead">
+          <PrivateAction>
+            <TeleportAction><Position><WorldPosition x="62.0" y="0.0" z="0.0" h="0.0"/></Position></TeleportAction>
+          </PrivateAction>
+          <PrivateAction>
+            <SpeedAction><SpeedActionDynamics dynamicsShape="step" dynamicsDimension="time" value="0"/>
+              <SpeedActionTarget><AbsoluteTargetSpeed value="31.0"/></SpeedActionTarget></SpeedAction>
+          </PrivateAction>
+        </Private>
+      </Actions>
+    </Init>
+    <Story name="lead_brake_story">
+      <Act name="act_1">
+        <ManeuverGroup name="mg_lead" maxExecutionCount="1">
+          <Actors><EntityRef entityRef="Lead"/></Actors>
+          <Maneuver name="lead_slow">
+            <Event name="brake_event" priority="override">
+              <Action name="lead_brake">
+                <PrivateAction>
+                  <SpeedAction>
+                    <SpeedActionDynamics dynamicsShape="linear" dynamicsDimension="time" value="6.2"/>
+                    <SpeedActionTarget><AbsoluteTargetSpeed value="0.0"/></SpeedActionTarget>
+                  </SpeedAction>
+                </PrivateAction>
+              </Action>
+              <StartTrigger>
+                <ConditionGroup><Condition name="t3" delay="0" conditionEdge="rising">
+                  <ByValueCondition><SimulationTimeCondition value="3.0" rule="greaterThan"/></ByValueCondition>
+                </Condition></ConditionGroup>
+              </StartTrigger>
+            </Event>
+          </Maneuver>
+        </ManeuverGroup>
+      </Act>
+      <StopTrigger><ConditionGroup><Condition name="end"><ByValueCondition>
+        <SimulationTimeCondition value="12.0" rule="greaterThan"/></ByValueCondition></Condition></ConditionGroup></StopTrigger>
+    </Story>
+  </Storyboard>
+</OpenSCENARIO>

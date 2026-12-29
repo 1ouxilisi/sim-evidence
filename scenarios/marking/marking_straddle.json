@@ -1,0 +1,88 @@
+{
+  "id": "marking_straddle",
+  "name": "路口导向标线：导流区与直行车道",
+  "description": "导流区横跨本车道（现实中对应标注错误或施工改道），用于证明判据会报，而不是恒真。",
+  "road": {
+    "length_m": 240.0,
+    "lanes": 2,
+    "lane_width_m": 3.5,
+    "speed_limit_kmh": 60,
+    "curvature": 0.0
+  },
+  "weather": {
+    "name": "clear",
+    "visibility_m": 200,
+    "friction": 0.85
+  },
+  "ego": {
+    "s0": 0.0,
+    "v0": 15.0,
+    "desired_speed": 16.67,
+    "lane": 0,
+    "length": 4.6,
+    "width": 1.8,
+    "b_comfort": 3.0,
+    "a_max": 3.0,
+    "t_gap": 1.5
+  },
+  "actors": [
+    {
+      "role": "lead",
+      "s0": 180.0,
+      "v0": 16.67,
+      "lane": 0,
+      "length": 4.6,
+      "width": 1.8,
+      "decel": 0.0,
+      "id": "lead-1"
+    }
+  ],
+  "props": [],
+  "duration": 12.0,
+  "dt": 0.05,
+  "tags": [
+    "urban",
+    "intersection",
+    "marking",
+    "negative_control"
+  ],
+  "source": {
+    "type": "synthetic",
+    "note": "标线几何为人工标注，非地图真值"
+  },
+  "standards": [
+    "GB/T 47025—2026 6.2 c)"
+  ],
+  "markings": {
+    "source": "manual",
+    "chevrons": [
+      [
+        [
+          36,
+          -1.0
+        ],
+        [
+          62,
+          -1.0
+        ],
+        [
+          62,
+          1.0
+        ],
+        [
+          36,
+          1.0
+        ]
+      ]
+    ],
+    "arrows": [
+      {
+        "s": 50.0,
+        "lane": 0,
+        "allowed": [
+          "straight"
+        ]
+      }
+    ]
+  }
+}

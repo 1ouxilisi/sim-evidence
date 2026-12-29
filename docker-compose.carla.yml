@@ -1,0 +1,58 @@
+# 真机（CARLA + 在环 ADS + 证据链）一键起。
+#
+#   docker compose -f docker-compose.carla.yml up -d carla     # 只起仿真器（首次要拉 ~8 GB）
+#   docker compose -f docker-compose.carla.yml run --rm app    # 自检：连上、跑冒烟、出报告
+#   docker compose -f docker-compose.carla.yml down
+#
+# 三个刻意的默认值，别随手改：
+#
+# 1) carla 没有声明 `gpus`。`-nullrhi` 关掉渲染，仿真物理与位姿照常推进，
+#    证据链要的数据（速度、位姿、碰撞、间隙）一个不少，但画面是黑的。
+#    这是能让客户在 CPU 机器上跑起来的唯一办法；要录视频再开 GPU。
+# 2) shm_size 给到 2g。UE4 默认 64 MB 的 /dev/shm 会在加载地图时直接崩，
+#    报错是一句和内存完全无关的 shader 错误，查起来很费时间。
+# 3) app 用 --rm 一次性跑。跑批是一次性的，留着容器只会让下次跑到旧数据上。
+services:
+  carla:
+    image: carlasim/carla:0.9.15
+    container_name: sim-evidence-carla
+    # 官方镜像的入口是 CarlaUE4.sh，工作目录 /home/carla；用 bash -c 兜住路径差异
+    entrypoint: ["/bin/bash", "-c"]
+    command: >
+      cd /home/carla && SDL_VIDEODRIVER=offscreen ./CarlaUE4.sh
+      -nullrhi -nosound -carla-rpc-port=2000
+    shm_size: "2gb"
+    environment:
+      TZ: Asia/Shanghai
+    ports:
+      # 只绑本机：CARLA RPC 没有鉴权，暴露到 0.0.0.0 等于把一台能被任意操控的仿真器放到网上
+      - "127.0.0.1:2000:2000"
+    healthcheck:
+      test: ["CMD-SHELL", "bash -c '</dev/tcp/127.0.0.1/2000' || exit 1"]
+      interval: 20s
+      timeout: 5s
+      retries: 15
+      start_period: 120s
+    logging:
+      driver: json-file
+      options:
+        max-size: "20m"
+        max-file: "2"
+
+  app:
+    build:
+      context: .
+      dockerfile: deploy/Dockerfile.carla
+    image: sim-evidence-carla:latest
+    container_name: sim-evidence-app
+    depends_on:
+      carla:
+        condition: service_healthy
+    environment:
+      CARLA_HOST: carla
+      CARLA_PORT: "2000"
+      ADS_PORT: "9009"
+      SIM_EVIDENCE_DATA: /data
+      TZ: Asia/Shanghai
+    volumes:
+      - ./data:/data

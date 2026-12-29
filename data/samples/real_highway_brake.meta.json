@@ -1,0 +1,6 @@
+{
+  "synthetic": true,
+  "source": "由内置运动学模型轨迹派生的合成数据（制动晚 0.12 s、减速度 95%、20 Hz、0.1 m/s 量化），仅用于管线演练，不是真车数据",
+  "scenario_id": "highway_lead_brake",
+  "hz": 20
+}

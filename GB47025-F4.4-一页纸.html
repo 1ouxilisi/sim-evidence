@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="zh-CN"><head><meta charset="utf-8"><title>一页纸：GB/T 47025 F.4 真机自证与必须送检</title>
+<style>
+  @page { size: A4; margin: 6mm; }
+  @media screen { body { padding: 8.5mm; box-sizing: border-box;
+                         max-width: 210mm; margin: 0 auto; background:#fff; } }
+  body { font-family: -apple-system,"PingFang SC","Microsoft YaHei",sans-serif;
+         font-size: 7.8pt; line-height: 1.24; color:#1d2129; margin:0; }
+  h1 { font-size: 13.4pt; margin:0 0 .6mm; letter-spacing:-.2px; }
+  .sub { color:#6b7280; font-size:7.7pt; margin-bottom:1.5mm; }
+  .tags { margin:0 0 1.5mm; }
+  .tag { display:inline-block; border:1px solid #cfd8e3; background:#f2f6fb; color:#0b4f9e;
+          border-radius:10px; padding:.2mm 2mm; font-size:7.5pt; margin-right:1.6mm; }
+  .lead { border:1px solid #d8dee4; background:#f6f8fa; border-radius:3px;
+           padding:1.2mm 2.2mm; margin-bottom:1.2mm; font-size:8.15pt; }
+  .lead b { color:#0b4f9e; }
+  .lead .k { color:#b42318; font-weight:700; }
+  h2 { font-size:9.3pt; margin:1.2mm 0 .5mm; padding-left:2mm;
+        border-left:3px solid #0b4f9e; }
+  h2 .cnt { color:#6b7280; font-weight:400; font-size:8.1pt; }
+  table { width:100%; border-collapse:collapse; font-size:6.95pt; margin:.5mm 0 0;
+          table-layout:fixed; }
+  th,td { border:1px solid #e3e6ea; padding:.35mm 1.15mm; text-align:left;
+          vertical-align:top; word-break:break-word; }
+  th { background:#f2f4f7; font-weight:600; }
+  td.n { font-family:ui-monospace,Menlo,monospace; font-size:7.7pt; }
+  .yes { color:#0b7a3b; font-weight:600; }
+  .no  { color:#b42318; font-weight:600; }
+  .mid { color:#a15c00; font-weight:600; }
+  .note { font-size:6.8pt; color:#3d4450; margin-top:.6mm; line-height:1.34; }
+  .warn { background:#fff8e6; border:1px solid #f0d8a8; border-radius:3px;
+           padding:1.4mm 2.2mm; margin:1.4mm 0 .8mm; font-size:8.05pt; }
+  .warn b { color:#b42318; }
+  code { font-family:ui-monospace,Menlo,monospace; font-size:7.45pt; }
+  footer { margin-top:1.2mm; padding-top:.9mm; border-top:1px solid #e3e6ea;
+            font-size:6.95pt; color:#6b7280; line-height:1.35; }
+</style></head><body>
+
+<h1>真机跑通了，但这还不等于"合格"</h1>
+<div class="sub">GB/T 47025—2026 附录 F.4.4 前方车辆切入 · 表 1 序号 30 · 执行 3 次 · CARLA 0.9.15 / Town05 / 出生点 21</div>
+<div class="tags">
+  <span class="tag">目标车：物理驱动，不是回放</span>
+  <span class="tag">被测对象：外部进程的 ADS，TCP 在环</span>
+  <span class="tag">条款：能判 8 条（全部翻面验证过）· 结论可从帧复算（换机复核过）</span>
+  <span class="tag">参数：5 个全部真生效，不是摆设</span>
+</div>
+
+<div class="lead">
+这一版换掉了两件最要命的东西：目标车从<b>运动学回放</b>变成<b>物理驱动</b>（会加油、会刹、会侧倾），
+被测对象从<b>工具自带的 IDM</b> 换成<b>外部进程里的算法</b>（<code>gb47025-sil/1</code>，TCP 一问一答，480 帧全由它算）。
+换完的结果不是更漂亮，是<b>更贴线</b>：最大减速度从原来的 2.86 抬到 <span class="k">6.23 m/s²</span>，阈值 6.5，<b>只剩 4% 余量</b>。
+另外两件事——它有没有请求接管、有没有按规定点灯——仿真器从外面根本看不到，现在改成<b>让被测系统自己上报</b>，代价是这两条结论只能是"它说它没有"。
+<br>还有一处是这版才补的：场景里 <b>5 个参数</b>原先有 3 个在真机下<b>根本不生效</b>——<code>friction</code> 只拿去算了阈值、没进轮胎；<code>sensor_delay</code> 在适配器里零引用；<code>cutin_duration</code> 连参数空间都没进。现在逐个接到物理量上，报告里逐条写"它<b>怎么</b>生效"，而不是只写"支持"。
+</div>
+
+<h2>一、四项指标：同一场景，两个引擎 <span class="cnt">— 物理目标车把差距从 6 倍收到 3 倍</span></h2>
+<table>
+<tr><th style="width:23%">同一场景</th><th style="width:12%">mock</th><th style="width:15%">CARLA 真机</th><th style="width:12%">阈值</th><th>怎么读</th></tr>
+<tr><td>最小净距 min_gap</td><td class="n">2.64 m</td><td class="n">8.23 m</td><td class="n">&gt; 0.2 m</td><td>mock 里自车贴到 2.64 m；真机 8.2 m（三次 8.14–9.03），差 <b>3.1 倍</b>——上一版差 6.1 倍</td></tr>
+<tr><td>最小碰撞时间 TTC</td><td class="n">0.77 s</td><td class="n">2.02 s</td><td class="n">&ge; 1.5 s</td><td><span class="no">mock 不合格</span>；真机过，余量 <b>35%</b></td></tr>
+<tr><td>最大制动减速度</td><td class="n">9.03 m/s²</td><td class="n">6.23 m/s²</td><td class="n">&le; 6.5 m/s²</td><td>真机过，<span class="mid">余量只剩 4%</span>；一次实测 6.64 曾越限</td></tr>
+<tr><td>最大加加速度 jerk</td><td class="n">16.56 m/s³</td><td class="n">16.56 m/s³</td><td class="n">&le; 20 m/s³</td><td>两次都过且逐位同值——这条是自车控制特性，与目标车无关</td></tr>
+</table>
+<div class="note">
+上一版真机是 16.16 / 7.38 / 2.86 / 2.44，四项全都很宽松，因为目标车是运动学回放（<code>npc_model=kinematic</code>：无侧倾、无侧滑、速度无波动）。
+换成物理车后（<code>npc_model=physics</code>：横向跟踪误差最大 2.14 m / 均方根 0.93 m，单帧位移 0.349 m，车速 0.34–7.00 m/s），
+工况难度上来了，这辆车的真实水平才显出来：<b>不是从容，是贴着线</b>。
+</div>
+
+<h2>二、条款：从 1 条到 8 条 <span class="cnt">— 加了条款却永远通过，那是装饰</span></h2>
+<table>
+<tr><th style="width:27%">条款</th><th style="width:31%">判据</th><th style="width:12%">本次</th><th>证据</th></tr>
+<tr><td>F.4.4 a) 不碰撞</td><td>净距 &gt; 0.2 m 且无接触</td><td class="yes">满足</td><td class="n">8.23 m</td></tr>
+<tr><td>F.4.4 c) 不停车 20 s 以上</td><td>最长连续停车时长</td><td class="yes">满足</td><td class="n">0.0 s</td></tr>
+<tr><td>6.2 a) 不骑轧车道实线</td><td>车轮外沿到车道边界余量</td><td class="yes">满足</td><td class="n">0.60–0.64 m，越线 0 帧</td></tr>
+<tr><td>6.2 b) 按路段规定速度行驶</td><td>实测最高车速 vs 限速</td><td class="yes">满足</td><td class="n">40.6 / 60 km/h</td></tr>
+<tr><td>F.4.4 b) 不发出介入请求 / 不执行 MRC</td><td>被测系统自报，覆盖率 ≥ 95% 才判</td><td class="yes">满足</td><td class="n">480/480 帧无请求</td></tr>
+<tr><td>6.2 e) 按规定使用灯光</td><td>该亮制动灯时是否自报点亮</td><td class="yes">满足<br><span style="font-size:7pt;color:#6b7280">仅制动灯</span></td><td class="n">32/32 帧</td></tr>
+<tr><td>6.2 d) 不与基础设施碰撞</td><td>车体轮廓到锥桶/护栏的最小间隙</td><td class="yes">满足</td><td class="n">0.27 m（2 处）</td></tr>
+<tr><td>4.3 e)/f) 车轮外沿 / 外轮廓距障碍</td><td>全程最小余量（记录项）</td><td class="yes">已记录</td><td class="n">0.56 / 0.27 m</td></tr>
+</table>
+<div class="note">
+<b>翻面验证</b>：同一份 ADS、同一几何，只把限速从 60 改成 30，6.2 b) 立刻判"不满足（1/1）"、整局判失败。两次都写"已覆盖"才说明判据是摆设。
+6.2 a) 用的是<b>车轮外沿</b>不是质心——车宽 1.8 m、车道 3.5 m，质心压线时外沿早出去半米，用质心算余量恒为正，永远判不出骑轧。
+实线还要<b>分左右侧</b>判：<code>lane_change=Left</code> 表示"只能左变"，也就是右侧是实线，只判"是不是 None"会把越右侧实线放过去。
+<br><b>b) 与 e) 的翻面</b>：同一份 ADS，只让它从 6 s 起自报"发出介入请求"，F.4.4 b) 立刻判不满足（360 帧、首次 6.0 s）；
+只让它在减速时不报制动灯，6.2 e) 立刻判不满足（33 帧全未亮）。两组各自只打掉自己那一条，另一条照常通过——判据是正交的，不是一碰就全崩。
+</div>
+
+<h2>三、6.2 c)：从"给不了"到"能判，但几何是人标的" <span class="cnt">— 唯一一条必须送检的条款，现在有判据了</span></h2>
+<table>
+<tr><th style="width:20%">条款</th><th style="width:15%">状态</th><th>依据与边界</th></tr>
+<tr><td><b>6.2 c)</b> 不违反导向标线</td><td class="mid">mock 已闭环</td>
+    <td>判两件可观测的事：<b>压进导流区</b>（车体四角，不是质心）、<b>车道方向冲突</b>（只判"做了反向动作"，不推断"应该左转却没转"）。
+        <b>翻面验证</b>：导流区压到行车道上，43 帧侵入判不满足；挪到车道外，0 帧判满足。</td></tr>
+<tr><td></td><td class="mid">CARLA 已写，未上真机</td>
+    <td>(s, lat) 投影层已实现并单测（含<b>车道宽不等</b>、<b>换道中间态</b>、<b>算不出时报 None 不报 0</b>），但没在真机上跑过，所以<b>缺的是验证不是代码</b>。
+        更关键的边界：几何是<b>人工标注</b>的（OpenDRIVE 没有箭头语义），<b>标注质量就是判据质量</b>；检测机构会用自己的地图与标注，所以能证明的是"给定标注、判据成立"，不是"标注正确"。</td></tr>
+</table>
+
+<h2>四、送检前补什么 <span class="cnt">— 按"不补就退卷"的优先级排</span></h2>
+<table>
+<tr><th style="width:25%">缺口</th><th style="width:11%">性质</th><th>不补的后果 / 怎么补</th></tr>
+<tr><td>限速是场景自填的</td><td class="mid">口径</td>
+    <td>CARLA 0.9.15 的 Waypoint 没有 <code>speed_limit</code> 属性（实测 AttributeError），真值只能从 OpenDRIVE 解析，而 Town05 标的是 <b>55 mph</b>（≈88.5 km/h），不是中国道路的设计速度。
+        所以 6.2 b) 验证的是"遵守给定限速"，<b>不是"符合中国道路限速"</b>；送检要按真实路段限速重跑。</td></tr>
+<tr><td>减速度只剩 4% 余量</td><td class="no">硬门槛</td>
+    <td>6.23 对 6.5。这个用例本身就贴着阈值边缘：边界量差几厘米就过、换回去就不过。
+        送检前应把参数调离边缘，或明确写"该用例结论对实现细节敏感"。</td></tr>
+<tr><td>真客户算法还没接</td><td class="no">硬门槛</td>
+    <td>现在在环的是我们的参考实现（同一套 IDM）。480 帧 0 超时 / 0 非法 / 0 夹取、往返 0.19 ms，证明的是<b>链路透明</b>；
+        "客户的东西在我们这儿跑通"还差一次真实对接。</td></tr>
+<tr><td>轮胎换算系数未实测标定</td><td class="mid">精度</td>
+    <td>场景摩擦 0.85 按 ×4.0 映射到轮胎 3.4，只保证<b>低附着确实更低</b>，不等于真实附着系数。标定脚本已就绪（三档全力制动、由实测减速度反推 scale），<b>尚未在真机执行</b>。</td></tr>
+<tr><td>6.2 c) 的 CARLA 侧未上真机</td><td class="mid">精度</td>
+    <td>(s, lat) 投影层已写并单测，但没在 CARLA 上跑过。真机第一次跑只采轨迹包络（<code>marking_lat_min/max</code>），<b>先看车实际走在哪，再按轨迹标导流区</b>——不猜几何。</td></tr>
+<tr><td>实线是代理判据</td><td class="mid">精度</td>
+    <td>用 <code>lane_change</code> 判"这里能不能变道"，不是标线类型真值；导流线、路口待转区识别不了。要真值得按 lane 段解析 <code>&lt;roadMark type&gt;</code>。</td></tr>
+</table>
+
+<div class="warn">
+<b>一处必须点明的边界：</b>这套东西叫<b>控制级在环（SIL）</b>，不叫 HIL。协议只覆盖纵向跟车与横向转向，不覆盖感知输入、规划下发与 HMI。
+而且 b) 与 e) 的结论来自<b>被测方自报</b>——它可以谎报，我们也没验执行器有没有照做。
+所以这两条证明的是"该算法本次闭环里没触发接管、灯态自洽"，不是"实车 CAN 上也没触发"。
+</div>
+
+<p class="note" style="border-left:3px solid #b42318;padding-left:2mm;margin-top:1.2mm">
+<b>证据能不能被别人碰（代码这一半已解决）：</b>本页三个 run 由指纹 <code>826930375059</code> 产生，判据之后改过，用当前代码 <code>verify</code> 旧 run <b>会对不上</b>——不是证据失效，是判据变了。
+<b>新跑的 run 把逐帧记录落盘</b>（<code>frames/</code>），<code>recheck</code> 只从帧重算、逐字段比对，几秒钟做完；本包含 18 条用例带帧样本，另在独立实例上复核，指纹一致、9 条用例全对。
+旧的三次真机 run 无帧、只能重跑；<b>2026-12-06 试过三次：容器只给计算能力、NVIDIA 的 Vulkan 库是 1.2 MB 薄壳，只能软件渲染，UE4 故崩</b>（<code>docs/76</code>）。
+</p>
+
+<footer>判据取自 GB/T 47025—2026 附录 F.4.4 与 6.2 / 4.3 的公开条文，不做官方解读；正式版正文未公开，条款编号与参数表以官方元信息为据。
+run <code>4577e9e11e81e8c8</code>（基础设施场景）/ <code>702241319cb99c78</code>（缺件对照，一处未生成）/ <code>3851a912563c88f8</code>（在环基线 3 次）。代码指纹 <code>d03dbc013e0d</code>，546 个测试全过。随包样本由该版本重跑，306 字段可复算。
+真机：CARLA 0.9.15 / Town05 / 出生点 21 / 同步模式 / 50 ms 步长；ADS 链路 <code>gb47025-sil/1</code>，RTT 均值 0.19 ms。
+</footer>
+</body></html>

@@ -1,0 +1,29 @@
+cff-version: 1.2.0
+message: "If you cite this tool in a report, review, or paper, please include the version and the code fingerprint below — the judgment criteria changed between versions, so a version number alone is not enough to reproduce a result."
+title: "sim-evidence: a simulation evidence-chain tool for GB/T 47025-2026 Annex F.4.4"
+abstract: >-
+  Judges the eight requirements of GB/T 47025-2026 Annex F.4.4 (F.4.4 a/b/c, 6.2 a-e)
+  and records 4.3 e)/f), and re-derives every number in its report from the stored
+  per-frame records. Zero third-party dependencies in the core path; a self-check
+  script answers one question from a visitor's position: can you recompute the numbers
+  in the report yourself?
+type: software
+authors:
+  - name: "beyond"
+version: "7.13.0"
+date-released: 2026-12-07
+license: other
+license-url: "https://polyformproject.org/licenses/noncommercial/1.0.0"
+repository-code: "https://gitee.com/beyond-invincibility/sim-evidence"
+url: "https://gitee.com/beyond-invincibility/sim-evidence"
+keywords:
+  - simulation validation
+  - evidence chain
+  - functional safety
+  - autonomous driving
+  - reproducibility
+  - GB/T 47025
+identifiers:
+  - type: other
+    value: "sim-evidence-v7.13.0-0272fe416678"
+    description: "version plus code fingerprint; the fingerprint is the content hash of every .py under sim_evidence/"

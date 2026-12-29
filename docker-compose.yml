@@ -1,0 +1,43 @@
+# 私有化部署编排：一个容器，一个数据卷，默认只绑本机。
+#
+#   cp deploy/config.env.example .env   # 改 token 与端口
+#   docker compose up -d
+#   docker compose exec app run --n 20 --workers 4     # 跑一批
+#   open http://127.0.0.1:8080/                        # 审阅台
+services:
+  app:
+    image: sim-evidence:${SIM_EVIDENCE_VERSION:-5.9.0}
+    build: .
+    container_name: sim-evidence
+    restart: unless-stopped
+    env_file:
+      - .env
+    environment:
+      PORT: "8080"
+      SIM_EVIDENCE_DATA: /data
+      TZ: Asia/Shanghai
+    ports:
+      # 只暴露到宿主机环回；要多人访问，前面挂反向代理并保留 token
+      - "127.0.0.1:${SIM_EVIDENCE_PORT:-8080}:8080"
+    volumes:
+      - ./data:/data
+    read_only: true
+    tmpfs:
+      - /tmp:size=64m,mode=1777
+    cap_drop:
+      - ALL
+    security_opt:
+      - no-new-privileges:true
+    pids_limit: 256
+    mem_limit: 2g
+    healthcheck:
+      test: ["CMD", "python3", "deploy/healthcheck.py", "--url", "http://127.0.0.1:8080/healthz"]
+      interval: 30s
+      timeout: 3s
+      retries: 3
+      start_period: 8s
+    logging:
+      driver: json-file
+      options:
+        max-size: "10m"
+        max-file: "3"

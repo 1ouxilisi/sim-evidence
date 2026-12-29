@@ -1,0 +1,350 @@
+{
+  "report": {
+    "title": "问界 M6",
+    "source": "../审报告/问界M6-IVISTA报告.pdf"
+  },
+  "extractor": {
+    "backend": "preset",
+    "field_dict": "m1.1"
+  },
+  "claims": [
+    {
+      "id": "A01",
+      "page": 15,
+      "quote": "在AEB功能中，能识别乘用车、快递三轮车、行人及两轮车骑行者目标物并制动刹停",
+      "claim": "AEB 能识别乘用车、快递三轮车、行人、两轮车骑行者四类目标并制动刹停",
+      "depends": [
+        "target_class_gt",
+        "init_lon_dist",
+        "rel_speed_seq",
+        "brake_start_t",
+        "stop_gap",
+        "ego_decel_seq"
+      ],
+      "provided": [],
+      "confidence": 0.95,
+      "status": "ok",
+      "notes": []
+    },
+    {
+      "id": "A02",
+      "page": 15,
+      "quote": "FCW功能的报警时间均满足要求",
+      "claim": "FCW 的报警时间均满足要求",
+      "depends": [
+        "warn_t",
+        "ttc_seq",
+        "rel_speed_seq",
+        "warn_threshold"
+      ],
+      "provided": [],
+      "confidence": 0.95,
+      "status": "ok",
+      "notes": []
+    },
+    {
+      "id": "A03",
+      "page": 15,
+      "quote": "系统鲁棒性选取瓦楞纸箱作为目标物，车辆能识别瓦楞纸箱并制动刹停",
+      "claim": "鲁棒性项下以瓦楞纸箱为目标物，车辆能识别并制动刹停",
+      "depends": [
+        "target_class_size",
+        "brake_start_t",
+        "stop_dist",
+        "ego_decel_seq"
+      ],
+      "provided": [],
+      "confidence": 0.92,
+      "status": "ok",
+      "notes": []
+    },
+    {
+      "id": "A04",
+      "page": 15,
+      "quote": "在LSS功能中，直道偏离车道线时能保持在车道内行驶，直道驶向护栏时未与护栏发生碰撞，弯道偏离时能及时报警",
+      "claim": "LSS 在直道保持、驶向护栏不碰撞、弯道偏离报警三个子项上均通过",
+      "depends": [
+        "lat_offset_seq",
+        "lane_geom",
+        "wheel_edge_pos_seq",
+        "guardrail_geom",
+        "warn_t"
+      ],
+      "provided": [],
+      "confidence": 0.9,
+      "status": "ok",
+      "notes": []
+    },
+    {
+      "id": "A05",
+      "page": 15,
+      "quote": "在SSS功能中，对目标车识别较早且能及时报警",
+      "claim": "SSS 对目标车识别较早且报警及时",
+      "depends": [
+        "first_detect_t",
+        "target_lat_pos_seq",
+        "warn_t"
+      ],
+      "provided": [],
+      "confidence": 0.9,
+      "status": "ok",
+      "notes": []
+    },
+    {
+      "id": "A06",
+      "page": 5,
+      "quote": "97分 Score:97 points",
+      "claim": "主动安全三项得分为 AEB 97/97、LSS 21/21、SSS 12/12",
+      "depends": [
+        "case_score",
+        "deduction",
+        "rule_version"
+      ],
+      "provided": [
+        "case_score"
+      ],
+      "confidence": 0.88,
+      "status": "ok",
+      "notes": []
+    },
+    {
+      "id": "A07",
+      "page": 8,
+      "quote": "9.0分 Score:9.0 points",
+      "claim": "领航驾驶辅助的模拟仿真支柱得 9.0 分（满分 10）",
+      "depends": [
+        "pillar_scores",
+        "sim_case_list",
+        "sim_scene_params",
+        "sim_result_fields"
+      ],
+      "provided": [
+        "pillar_scores"
+      ],
+      "confidence": 0.9,
+      "status": "ok",
+      "notes": []
+    },
+    {
+      "id": "A08",
+      "page": 8,
+      "quote": "109.0分/99.1%",
+      "claim": "领航驾驶辅助（高速公路）总分 109.0 分（满分 110），由场地 100、道路 100、仿真 9.0 构成",
+      "depends": [
+        "pillar_scores",
+        "rule_version"
+      ],
+      "provided": [
+        "pillar_scores"
+      ],
+      "confidence": 0.9,
+      "status": "ok",
+      "notes": []
+    },
+    {
+      "id": "A09",
+      "page": 1,
+      "quote": "摄像头 Camera 11",
+      "claim": "传感器配置为摄像头 11、激光雷达 2、毫米波雷达 5、超声波雷达 14；系统版本 HarmonyOS 4.3.1.107；VIN LM8F7J4A7TC061241；制造年月 2026 年 5 月",
+      "depends": [
+        "sensor_set",
+        "sys_version",
+        "vin_date"
+      ],
+      "provided": [
+        "sensor_set",
+        "sys_version",
+        "vin_date"
+      ],
+      "confidence": 0.97,
+      "status": "ok",
+      "notes": []
+    },
+    {
+      "id": "A10",
+      "page": 15,
+      "quote": "模拟仿真试验采用规划控制的仿真方案，仿真结果与封闭场地测试结果一致性较好，场景泛化结果表现优秀",
+      "claim": "模拟仿真采用规划控制方案，结果与封闭场地一致性较好，场景泛化表现优秀",
+      "depends": [
+        "sim_case_list",
+        "sim_scene_params",
+        "sim_result_fields"
+      ],
+      "provided": [],
+      "confidence": 0.93,
+      "status": "ok",
+      "notes": []
+    }
+  ],
+  "skipped": [],
+  "judged": [
+    {
+      "total": 6,
+      "got": 0,
+      "coverage": 0.0,
+      "layer": "L3",
+      "missing": [
+        "目标类别与真值标签",
+        "初始纵向距离",
+        "相对速度序列",
+        "制动起始时刻",
+        "停车时与前车间距",
+        "自车减速度序列"
+      ],
+      "missing_frame": [
+        "目标类别与真值标签",
+        "相对速度序列",
+        "自车减速度序列"
+      ],
+      "id": "A01",
+      "evidence": {}
+    },
+    {
+      "total": 4,
+      "got": 0,
+      "coverage": 0.0,
+      "layer": "L3",
+      "missing": [
+        "报警触发时刻",
+        "TTC 序列",
+        "相对速度序列",
+        "工况规定的报警阈值"
+      ],
+      "missing_frame": [
+        "TTC 序列",
+        "相对速度序列"
+      ],
+      "id": "A02",
+      "evidence": {}
+    },
+    {
+      "total": 4,
+      "got": 0,
+      "coverage": 0.0,
+      "layer": "L3",
+      "missing": [
+        "目标物类别与尺寸",
+        "制动起始时刻",
+        "停车距离",
+        "自车减速度序列"
+      ],
+      "missing_frame": [
+        "自车减速度序列"
+      ],
+      "id": "A03",
+      "evidence": {}
+    },
+    {
+      "total": 5,
+      "got": 0,
+      "coverage": 0.0,
+      "layer": "L3",
+      "missing": [
+        "横向偏移序列",
+        "车道边界与车道宽度",
+        "车轮外沿位置序列",
+        "护栏几何",
+        "报警触发时刻"
+      ],
+      "missing_frame": [
+        "横向偏移序列",
+        "车轮外沿位置序列"
+      ],
+      "id": "A04",
+      "evidence": {}
+    },
+    {
+      "total": 3,
+      "got": 0,
+      "coverage": 0.0,
+      "layer": "L3",
+      "missing": [
+        "目标首次检出时刻",
+        "目标横向位置序列",
+        "报警触发时刻"
+      ],
+      "missing_frame": [
+        "目标横向位置序列"
+      ],
+      "id": "A05",
+      "evidence": {}
+    },
+    {
+      "total": 3,
+      "got": 1,
+      "coverage": 0.3333333333333333,
+      "layer": "L2",
+      "missing": [
+        "扣分项与扣分依据",
+        "评分细则版本"
+      ],
+      "missing_frame": [],
+      "id": "A06",
+      "evidence": {
+        "case_score": "分 Score:97 points Score:21"
+      }
+    },
+    {
+      "total": 4,
+      "got": 1,
+      "coverage": 0.25,
+      "layer": "L2",
+      "missing": [
+        "仿真用例清单",
+        "仿真场景参数",
+        "仿真结果字段"
+      ],
+      "missing_frame": [
+        "仿真结果字段"
+      ],
+      "id": "A07",
+      "evidence": {
+        "pillar_scores": "开放道路 ⟷ 100分"
+      }
+    },
+    {
+      "total": 2,
+      "got": 1,
+      "coverage": 0.5,
+      "layer": "L2",
+      "missing": [
+        "评分细则版本"
+      ],
+      "missing_frame": [],
+      "id": "A08",
+      "evidence": {
+        "pillar_scores": "开放道路 ⟷ 100分"
+      }
+    },
+    {
+      "total": 3,
+      "got": 3,
+      "coverage": 1.0,
+      "layer": "L4",
+      "missing": [],
+      "missing_frame": [],
+      "id": "A09",
+      "evidence": {
+        "sensor_set": "摄像头 Camera 2 系统版本 激光雷达 Harmony",
+        "sys_version": "系统版本 激光雷达 HarmonyOS 4.3.",
+        "vin_date": "车辆识别代号 LM8F7J4A7TC061241 1"
+      }
+    },
+    {
+      "total": 3,
+      "got": 0,
+      "coverage": 0.0,
+      "layer": "L3",
+      "missing": [
+        "仿真用例清单",
+        "仿真场景参数",
+        "仿真结果字段"
+      ],
+      "missing_frame": [
+        "仿真结果字段"
+      ],
+      "id": "A10",
+      "evidence": {}
+    }
+  ]
+}

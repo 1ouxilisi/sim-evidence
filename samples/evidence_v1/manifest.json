@@ -1,0 +1,73 @@
+{
+  "tool_version": "7.13.0",
+  "code_fingerprint": "0272fe416678",
+  "adapter": "mock",
+  "suite": "full",
+  "seed": 20261204,
+  "n_per_scenario": 2,
+  "repeat": 1,
+  "ads_id": null,
+  "thresholds": {
+    "min_gap_m": 0.2,
+    "ttc_min_s": 1.5,
+    "max_decel_ms2": 6.5,
+    "max_jerk_ms3": 20.0,
+    "mrm_stop_speed": 0.1
+  },
+  "scenario_class": {
+    "gb47025_f4_case04": "standard",
+    "highway_lead_brake": "standard",
+    "mountain_curve_fog": "generalized",
+    "mountain_curve_slow": "standard",
+    "mountain_fog_stop": "generalized",
+    "port_truck_cutin": "standard",
+    "urban_cutin_dry": "standard",
+    "urban_cutin_rain": "generalized",
+    "urban_follow_autopilot": "standard"
+  },
+  "class_reason": {
+    "gb47025_f4_case04": "能见度 10000 m ≥ 1000 m，符合 5.3.4",
+    "highway_lead_brake": "能见度 10000 m ≥ 1000 m，符合 5.3.4",
+    "mountain_curve_fog": "能见度 60 m < 1000 m，不满足 5.3.4，只能作为 5.2.2 允许的泛化场景",
+    "mountain_curve_slow": "能见度 10000 m ≥ 1000 m，符合 5.3.4",
+    "mountain_fog_stop": "能见度 50 m < 1000 m，不满足 5.3.4，只能作为 5.2.2 允许的泛化场景",
+    "port_truck_cutin": "能见度 5000 m ≥ 1000 m，符合 5.3.4",
+    "urban_cutin_dry": "能见度 10000 m ≥ 1000 m，符合 5.3.4",
+    "urban_cutin_rain": "能见度 120 m < 1000 m，不满足 5.3.4，只能作为 5.2.2 允许的泛化场景",
+    "urban_follow_autopilot": "能见度 10000 m ≥ 1000 m，符合 5.3.4"
+  },
+  "perception": {
+    "mountain_curve_fog": {
+      "name": "front_camera_fog",
+      "range_m": 80,
+      "hfov_deg": 60,
+      "latency_s": 0.6,
+      "position_noise_m": 0.3,
+      "miss_rate_per_frame": 0.03
+    },
+    "mountain_fog_stop": {
+      "name": "front_camera_fog",
+      "range_m": 80,
+      "hfov_deg": 60,
+      "latency_s": 0.8,
+      "position_noise_m": 0.4,
+      "miss_rate_per_frame": 0.05
+    },
+    "urban_cutin_rain": {
+      "name": "front_camera_rain",
+      "range_m": 90,
+      "hfov_deg": 60,
+      "latency_s": 0.35,
+      "position_noise_m": 0.15,
+      "miss_rate_per_frame": 0.01
+    }
+  },
+  "cases_total": 18,
+  "signature": "f5b78917f43be36c1a2e355d05f84899bf28631efce53a7a05660ed79321b71c",
+  "created_at": "2026-12-07T12:30:58+0800",
+  "env": {
+    "python": "3.12.11",
+    "platform": "Linux-6.6.95.bck.4-rc6-amd64-x86_64-with-glibc2.35",
+    "machine": "x86_64"
+  }
+}

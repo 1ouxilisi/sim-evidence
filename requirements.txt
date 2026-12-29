@@ -1,0 +1,8 @@
+# 主链路（场景/用例/判定/证据/报告/CLI）只用 Python 标准库，无第三方依赖。
+#
+# 唯一例外是下面两处，按需装：
+#   carla==0.9.15  carla 适配器（adapter=carla）必需。官方 wheel 只发到 cp310，
+#                  所以真机镜像用 python:3.10；3.11/3.12 上装不到，别试。
+#   numpy          vla / 结构分析几个子命令用；mock 跑批与条款判定不需要。
+carla==0.9.15 ; python_version == "3.10"
+numpy>=1.24,<3 ; extra == "vla"

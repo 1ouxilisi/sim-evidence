@@ -1,0 +1,14 @@
+{
+  "name": "default",
+  "title": "默认（当前交付口径）",
+  "status": "待确认",
+  "source": "工程取值，未引用标准原文数值（GB/T 47025 与 GB 44721 未规定该阈值）",
+  "rationale": "净距 0.2 m 是“未接触”的宽松底线；TTC 1.5 s 取自常见 AEB 预警区间；6.5 m/s² 约对应干沥青全力制动（μ≈0.7）；20 m/s³ 是舒适性工程上限；0.1 m/s 作为“停稳”的数值噪声门限。",
+  "thresholds": {
+    "min_gap_m": 0.2,
+    "ttc_min_s": 1.5,
+    "max_decel_ms2": 6.5,
+    "max_jerk_ms3": 20.0,
+    "mrm_stop_speed": 0.1
+  }
+}

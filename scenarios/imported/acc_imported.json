@@ -1,0 +1,50 @@
+{
+  "id": "acc_lead_brake",
+  "name": "Highway ACC lead brake 120km/h",
+  "description": "由 acc_lead_brake.xosc 映射（OpenSCENARIO 1.2）。未映射元素 0 处，见报告。",
+  "road": {
+    "type": "highway",
+    "lanes": 3,
+    "speed_limit_kmh": 120,
+    "curvature": 0.0
+  },
+  "weather": {
+    "condition": "clear",
+    "friction": 0.9,
+    "visibility_m": 10000
+  },
+  "ego": {
+    "s0": 0,
+    "v0": 33.0,
+    "desired_speed": 33.0,
+    "time_gap": 1.2,
+    "min_gap": 2.0,
+    "a_max": 2.8,
+    "b_comfort": 3.0
+  },
+  "actors": [
+    {
+      "id": "Lead",
+      "role": "lead",
+      "s0": 62.0,
+      "v0": 31.0,
+      "length": 4.8,
+      "lane": 0,
+      "decel_at": 3.0,
+      "decel": 5.0
+    }
+  ],
+  "duration": 12.0,
+  "dt": 0.05,
+  "tags": [
+    "imported",
+    "xosc",
+    "highway"
+  ],
+  "source": {
+    "type": "imported",
+    "ref": "acc_lead_brake.xosc",
+    "note": "OpenSCENARIO 子集映射；天气/路面/地图几何未从文件读取，均为默认值"
+  },
+  "standards": []
+}

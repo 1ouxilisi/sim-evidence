@@ -1,0 +1,91 @@
+{
+  "meta": {
+    "saved_at": "2026-12-04T12:29:07",
+    "author": "ou",
+    "note": "基线：6 条条款，6 场景全映射",
+    "digest": "8334b0c8dfda",
+    "clauses": 6
+  },
+  "book": {
+    "note": "示例性条款映射，用于演示工具如何回答“覆盖了哪几条要求”。条款编号与内容为示意，不构成对 GB 47955—2026、GB 44721—2026、GB/T 47025 的官方解读；正式使用须由具备资质的机构按标准原文重新映射。",
+    "clauses": [
+      {
+        "id": "CUTIN-01",
+        "title": "相邻车道车辆切入本车道时，系统应及时识别并保持安全车距",
+        "std": "GB 47955—2026（参考）",
+        "scenarios": [
+          "urban_cutin_rain"
+        ],
+        "rules": [
+          "R1_no_contact",
+          "R2_ttc_margin",
+          "R3_decel_limit"
+        ]
+      },
+      {
+        "id": "CUTIN-02",
+        "title": "大型车辆低速并入时，系统应留出足够的纵向与横向余量",
+        "std": "GB 47955—2026（参考）",
+        "scenarios": [
+          "port_truck_cutin"
+        ],
+        "rules": [
+          "R1_no_contact",
+          "R2_ttc_margin"
+        ]
+      },
+      {
+        "id": "BRAKE-01",
+        "title": "前车急减速工况下，系统应避免碰撞且制动强度在舒适边界内",
+        "std": "GB/T 47025（参考）",
+        "scenarios": [
+          "highway_lead_brake"
+        ],
+        "rules": [
+          "R1_no_contact",
+          "R2_ttc_margin",
+          "R3_decel_limit",
+          "R4_jerk_limit"
+        ]
+      },
+      {
+        "id": "MRM-01",
+        "title": "低能见度且前方存在静止障碍时，系统应触发最小风险策略并完成安全停车",
+        "std": "GB 44721—2026（参考）",
+        "scenarios": [
+          "mountain_fog_stop"
+        ],
+        "rules": [
+          "R1_no_contact",
+          "R5_mrm_stop"
+        ]
+      },
+      {
+        "id": "CURVE-01",
+        "title": "弯道内跟随慢车时，纵向距离应按道路参考线计算，系统应保持稳定车距",
+        "std": "GB/T 47025（参考）",
+        "scenarios": [
+          "mountain_curve_slow"
+        ],
+        "rules": [
+          "R1_no_contact",
+          "R2_ttc_margin",
+          "R3_decel_limit"
+        ]
+      },
+      {
+        "id": "FOLLOW-01",
+        "title": "反应式交通下跟随前车，系统应保持稳定车距且不出现过度制动",
+        "std": "GB/T 47025（参考）",
+        "scenarios": [
+          "urban_follow_autopilot"
+        ],
+        "rules": [
+          "R1_no_contact",
+          "R2_ttc_margin",
+          "R3_decel_limit"
+        ]
+      }
+    ]
+  }
+}

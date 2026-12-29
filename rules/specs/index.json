@@ -1,0 +1,22 @@
+{
+ "specs": [
+  {
+   "name": "客户甲 · 2026 版口径",
+   "revision": "1.0",
+   "fingerprint": "7ad0e7cc2e5a",
+   "file": "spec-7ad0e7cc2e5a.json",
+   "effective": "2026-12-05",
+   "client": "客户甲（示例）",
+   "registered_at": "2026-12-04 21:13"
+  },
+  {
+   "name": "供方默认口径",
+   "revision": "0.9",
+   "fingerprint": "7baeb223cf0f",
+   "file": "spec-7baeb223cf0f.json",
+   "effective": "2026-06-01",
+   "client": "",
+   "registered_at": "2026-12-04 21:28"
+  }
+ ]
+}

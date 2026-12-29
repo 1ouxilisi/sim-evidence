@@ -1,0 +1,8 @@
+output/
+data/
+*.zip
+*.tar.gz
+**/__pycache__/
+**/*.pyc
+.git/
+.sessions/

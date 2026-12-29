@@ -1,0 +1,62 @@
+{
+  "id": "mountain_curve_fog",
+  "name": "山地弯道·雾天·跟随慢车",
+  "description": "几何与 mountain_curve_slow 完全相同，仅把能见度降到 60 m 并注入感知退化。能见度不满足 GB/T 47025 §5.3.4，故只作为 5.2.2 允许的泛化场景，用来检验“同一场景在感知受限时结论怎么变”——这正是可信度评估要回答的问题。",
+  "road": {
+    "type": "mountain",
+    "lanes": 2,
+    "speed_limit_kmh": 40,
+    "curvature": 0.0083,
+    "carla_map": "Town05"
+  },
+  "weather": {
+    "condition": "fog",
+    "friction": 0.75,
+    "visibility_m": 60
+  },
+  "ego": {
+    "s0": 0,
+    "v0": 11.1,
+    "desired_speed": 11.1,
+    "time_gap": 1.5,
+    "min_gap": 2.5,
+    "a_max": 2.6,
+    "b_comfort": 2.8,
+    "param_space": {
+      "friction": null
+    }
+  },
+  "actors": [
+    {
+      "id": "slow_01",
+      "role": "lead",
+      "s0": 55.0,
+      "v0": 5.0,
+      "length": 4.6,
+      "lane": 0
+    }
+  ],
+  "duration": 12.0,
+  "dt": 0.05,
+  "tags": [
+    "mountain",
+    "curve",
+    "fog",
+    "low_speed",
+    "occlusion"
+  ],
+  "source": {
+    "type": "field",
+    "ref": "德宏-陇川盘山路段",
+    "note": "弯道半径与视距按现场测量估算"
+  },
+  "standards": [],
+  "perception": {
+    "name": "front_camera_fog",
+    "range_m": 80,
+    "hfov_deg": 60,
+    "latency_s": 0.6,
+    "position_noise_m": 0.3,
+    "miss_rate_per_frame": 0.03
+  }
+}

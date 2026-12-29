@@ -1,0 +1,78 @@
+{
+  "id": "gb47025_sens_latefast",
+  "name": "敏感性变体·晚切快切（切入 9.0 s / 持续 3.5 s）",
+  "description": "切入推后、动作加快：自车更晚看到、目标车横移更快，预期 max_decel 上升，可能越过 6.5。这是检验余量是否真实的关键一组。",
+  "road": {
+    "type": "urban",
+    "lanes": 2,
+    "speed_limit_kmh": 60,
+    "curvature": 0.0,
+    "carla_map": "Town05",
+    "npc_mode": "physics"
+  },
+  "weather": {
+    "condition": "clear",
+    "friction": 0.85,
+    "visibility_m": 10000
+  },
+  "ego": {
+    "s0": 0,
+    "v0": 11.111,
+    "desired_speed": 11.111,
+    "time_gap": 1.4,
+    "min_gap": 2.0,
+    "a_max": 2.8,
+    "b_comfort": 3.0,
+    "param_space": {
+      "ego_speed_ratio": null,
+      "sensor_delay": null,
+      "friction": null,
+      "cutin_time": null
+    }
+  },
+  "actors": [
+    {
+      "id": "vt_f8_04",
+      "role": "cutin",
+      "s0": 100.0,
+      "v0": 5.556,
+      "length": 4.6,
+      "lane": 1,
+      "lane_change_at": 9.0,
+      "lane_change_duration": 3.5
+    }
+  ],
+  "duration": 24.0,
+  "dt": 0.05,
+  "tags": [
+    "carla",
+    "cutin",
+    "f4",
+    "gb47025",
+    "physics",
+    "sensitivity",
+    "urban"
+  ],
+  "source": {
+    "type": "standard",
+    "ref": "GB/T 47025 表F.8 编号4",
+    "note": "CARLA 变体，场景语义不变。目标车由 VehicleControl 物理驱动（Pure Pursuit 跟横向参考 + PI 控速），不再每帧 set_transform。与 kinematic 版的差别必须由指标说清：npc_track_err_max/rms 是目标车偏离标准几何的量，npc_pos_jump_max 是单帧位移（远大于 v*dt 说明有人瞬移），npc_speed_min/max 证明它真的会加减速。触发时刻按几何折算：标准写的是“相对距离 17 m 时开始切入、持续 3 s”，但自车 40 km/h、目标车 20 km/h，这 3 s 内相对靠近 16.7 m，切入完成时距离几乎归零——运动学回放不受影响（每帧摆位姿），物理目标车却必然在完成瞬间被撞。故本变体把切入起点前移到 8.0 s、持续时间放宽到 5.0 s：实测 20 km/h 下车轮附着 0.85、轴距 2.85 m，3.5 m 横移若压到 3 s 需要约 8 m/s² 的横向加速度，已到附着极限，车会推头打滑、横移效率反而下降（前几版把转向打到 ±0.7 时，横向速度只有 0.5 m/s）。按 5 s 执行时横向加速度约 2 m/s²，轮胎不打滑，整个切入段跟踪误差 rms 稳定在 1 m 以内。代价是这一版的 TTC/净距与 kinematic 版不可逐位对比，绝对值更接近真实交通。 【敏感性变体】切入起点 9.0s、持续 3.5s：只改这两个量，其余（车、路、初速、阈值、props）与基准逐字相同，目的是看 max_decel 的余量到底由什么撑起来。"
+  },
+  "standards": [
+    "T47025-F4-01"
+  ],
+  "props": [
+    {
+      "blueprint": "static.prop.trafficcone01",
+      "s": 60.0,
+      "lat": 1.8,
+      "note": "紧贴右侧车道边界外沿（CARLA 0.9.15 无 conewrapper，用 trafficcone01）"
+    },
+    {
+      "blueprint": "static.prop.streetbarrier",
+      "s": 140.0,
+      "lat": 2.6,
+      "note": "路肩护栏：验证外轮廓距离可在更远的障碍上正常记录"
+    }
+  ]
+}

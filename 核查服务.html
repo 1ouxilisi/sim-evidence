@@ -1,0 +1,77 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>仿真报告证据链核查</title><style>
+:root{--ink:#1a1d21;--sub:#5f6670;--line:#e3e6ea;--bg:#fbfbfa;--accent:#b03a2e}
+*{box-sizing:border-box}
+body{margin:0;padding:48px 24px;background:var(--bg);color:var(--ink);
+  font:15px/1.75 "Noto Sans CJK SC","PingFang SC","Microsoft YaHei",sans-serif}
+.page{max-width:880px;margin:0 auto;background:#fff;padding:56px 64px 64px;
+  box-shadow:0 1px 3px rgba(0,0,0,.06),0 12px 40px rgba(0,0,0,.05)}
+h1{font-size:26px;letter-spacing:.02em;margin:0 0 6px;font-weight:700}
+h1:after{content:"";display:block;width:56px;height:3px;background:var(--accent);margin:14px 0 26px}
+h2{font-size:17px;margin:38px 0 14px;padding-left:11px;border-left:3px solid var(--accent);
+  font-weight:700;letter-spacing:.01em}
+p{margin:10px 0}
+strong{font-weight:700}
+code{font:13px/1.4 ui-monospace,SFMono-Regular,Menlo,monospace;background:#f2f4f6;
+  padding:1px 5px;border-radius:3px;color:#41474e}
+table{width:100%;border-collapse:collapse;margin:16px 0;font-size:13.5px}
+th,td{border-bottom:1px solid var(--line);padding:9px 10px;text-align:left;vertical-align:top}
+th{background:#f7f8f9;font-weight:600;color:#3c4249;font-size:12.5px;letter-spacing:.03em;
+  border-bottom:1px solid #d7dbe0;white-space:nowrap}
+td:nth-child(1),td:nth-child(2){white-space:nowrap}
+tbody tr:hover{background:#fcfcfb}
+hr{border:0;border-top:1px solid var(--line);margin:26px 0}
+blockquote{margin:14px 0;padding:12px 18px;background:#fdf6f5;border-left:3px solid var(--accent);
+  color:#4a3f3d;font-size:14px}
+.meta{display:flex;flex-wrap:wrap;font-size:13px;color:var(--sub);margin:0 0 8px}
+.meta>div{width:100%;margin:2px 0}
+.meta b{color:var(--ink);font-weight:600}
+.cards{display:flex;margin:22px 0 6px}
+.card{flex:1;border:1px solid var(--line);border-radius:6px;padding:14px 16px;background:#fff;margin-right:10px}
+.card:last-child{margin-right:0}
+.card .n{font-size:30px;font-weight:700;line-height:1.1;letter-spacing:-.02em}
+.card .t{font-size:12px;color:var(--sub);margin-top:5px}
+.card.warn .n{color:var(--accent)}
+ol,ul{padding-left:22px;margin:10px 0}
+li{margin:5px 0}
+@page{size:A4;margin:16mm 15mm}
+@media print{body{background:#fff;padding:0}.page{box-shadow:none;padding:0;max-width:none}
+  h2{page-break-after:avoid}table{page-break-inside:auto}tr{page-break-inside:avoid}}
+</style></head><body><div class="page"><h1>仿真报告证据链核查</h1>
+<p>查一份仿真测评报告，回答一个问题：<strong>报告里的结论，第三方能不能自己算一遍。</strong></p>
+<p>按 GB/T 47025 附录 F.4.4 的口径，把每条结论拆成它依赖的中间量，逐个看报告给没给，最后给出可复算性分级。</p>
+<hr>
+<h2>一、为什么要查</h2>
+<p>2027 年 1 月 1 日 GB 47955—2026 实施，7 月 1 日 GB 44721—2026 实施，都是强制性标准。</p>
+<p>强制标准落地后，评审逻辑会变：从「你说做到了」变成「你拿什么证明做到了」。</p>
+<p>一份只有结论、没有中间量的报告，在被问到「证据在哪」的时候，答不上来。而这种追问通常发生在评审前几天，那时候补数据已经来不及。</p>
+<p>这个核查就是提前把这句话问一遍。</p>
+<h2>二、查什么</h2>
+<p>不是查数据真假，也不是查模型准不准，只查一件事：<strong>结论依赖的量，报告给了没有。</strong></p>
+<p>例如报告写「AEB 能识别四类目标并制动刹停」，这句话要能被复算，至少需要：目标类别与真值标签、初始纵向距离、相对速度序列、制动起始时刻、停车间距、自车减速度序列。</p>
+<p>六项里给几项，就决定了这条结论落在哪一级：</p>
+<table><thead><tr><th>等级</th><th>含义</th></tr></thead><tbody><tr><td>L1 可复算</td><td>依赖的量全部给出，第三方可独立重算</td></tr><tr><td>L2 部分可复算</td><td>给了一部分</td></tr><tr><td>L3 不可复算</td><td>一个都没给</td></tr><tr><td>L4 配置项</td><td>静态配置，一次给出即穷尽</td></tr></tbody></table>
+<p>判定口径固定在代码里，不随人、不随模型变化。每条结论都能指回原文第几页哪一句。</p>
+<h2>三、实测</h2>
+<p>对三份公开可下载的 2026 批次智能汽车指数测评报告做了完整核查：</p>
+<table><thead><tr><th>报告</th><th>在范围陈述</th><th>可复算</th><th>部分</th><th>不可</th><th>缺字段</th><th>其中帧级时序量</th></tr></thead><tbody><tr><td>问界 M6</td><td>10</td><td>0</td><td>3</td><td>6</td><td>31</td><td>11</td></tr><tr><td>极氪 9X</td><td>7</td><td>0</td><td>0</td><td>7</td><td>28</td><td>12</td></tr><tr><td>传祺 M8</td><td>10</td><td>0</td><td>1</td><td>9</td><td>41</td><td>18</td></tr><tr><td><strong>合计</strong></td><td><strong>27</strong></td><td><strong>0</strong></td><td><strong>4</strong></td><td><strong>22</strong></td><td><strong>100</strong></td><td><strong>41</strong></td></tr></tbody></table>
+<p>27 条结论，没有一条能被完整复算。缺得最多的四项是报警触发时刻、相对速度序列、自车减速度序列、制动起始时刻——全是「什么时候、多快发生」。</p>
+<p>三份报告的完整核查数据、判定依据、方法说明均在仓库内，任何人可用同一份报告复跑核对。</p>
+<h2>四、三种合作方式</h2>
+<p><strong>1. 单份核查</strong></p>
+<p>给我一份报告（可为脱敏版），48 小时内出一份核查报告：分级、逐条明细、缺什么、优先级建议。</p>
+<p>适合：评审前的自查。</p>
+<p><strong>2. 工具授权</strong></p>
+<p>本地部署，数据不出你的机器。一年授权，含字段词典更新与条款口径跟进。</p>
+<p>适合：常年出报告、需要反复自查的团队。</p>
+<p><strong>3. 嵌入交付流程</strong></p>
+<p>作为仿真平台或检测服务的「交付增强包」：你交付仿真结果时，附带一份第三方视角的证据链核查结论，用来回答客户那句「这报告能过评审吗」。</p>
+<p>适合：仿真平台厂商、检测机构、功能安全咨询方。</p>
+<p>价格按方式与规模另议。</p>
+<h2>五、边界</h2>
+<p>- 只判「中间量给没给」，不判报告是否合规，不判仿真模型准不准。</p>
+<p>- 不出合规结论。合规判定是检测机构与主管部门的事。</p>
+<p>- 不接触未公开数据。单份核查可接受脱敏文本；工具授权为本地运行，数据不出客户机器。</p>
+<h2>六、联系</h2>
+<p>GitHub / Gitee：<code>beyond-invincibility</code></p>
+<p>仓库：<code>gitee.com/beyond-invincibility/sim-evidence</code></p>
+<p>公开报告（如智能汽车指数、各类公开发布的测评结果）可免费核查一份，说明车型即可。</p></div></body></html>

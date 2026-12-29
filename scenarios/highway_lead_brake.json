@@ -1,0 +1,53 @@
+{
+  "id": "highway_lead_brake",
+  "name": "高速公路·前车急减速",
+  "description": "自车 120 km/h 跟随前车，前车在第 3 秒以 5 m/s² 减速至停车。用于验证高速工况下的跟车距离、TTC 余量与最大制动减速度是否在舒适边界内。",
+  "road": {
+    "type": "highway",
+    "lanes": 3,
+    "speed_limit_kmh": 120,
+    "curvature": 0.0
+  },
+  "weather": {
+    "condition": "clear",
+    "friction": 0.9,
+    "visibility_m": 10000
+  },
+  "ego": {
+    "s0": 0,
+    "v0": 33.0,
+    "desired_speed": 33.0,
+    "time_gap": 1.2,
+    "min_gap": 2.0,
+    "a_max": 2.8,
+    "b_comfort": 3.2
+  },
+  "actors": [
+    {
+      "id": "lead_01",
+      "role": "lead",
+      "s0": 62.0,
+      "v0": 31.0,
+      "length": 4.8,
+      "lane": 0,
+      "decel_at": 3.0,
+      "decel": 5.0
+    }
+  ],
+  "duration": 12.0,
+  "dt": 0.05,
+  "tags": [
+    "highway",
+    "lead_brake",
+    "aeb",
+    "dry"
+  ],
+  "source": {
+    "type": "constructed",
+    "ref": "按高速跟车工况构造",
+    "note": "边界工况，非实采"
+  },
+  "standards": [
+    "T47025-G5-01"
+  ]
+}

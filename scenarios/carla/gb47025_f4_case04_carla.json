@@ -1,0 +1,63 @@
+{
+  "id": "gb47025_f4_case04",
+  "name": "GB/T 47025 表F.8-编号4·前方车辆切入（城区 40/20 km/h） · CARLA 脚本化回放",
+  "description": "按 GB/T 47025 附录 F.4 与表 F.7/F.8 编号 4 逐参数构造的具体试验场景：单向双车道长直道、车道宽 3.5 m、附着系数 0.85、城区最高限速 60 km/h；目标车 M1 类，位于左侧车道，与自车初始纵向距离 100 m，以 20 km/h 匀速行驶，在相对距离达到触发距离 17 m 时开始切入，切入动作持续 3 s。自车初始速度 40 km/h。参数全部取自标准表，未做主观调整。",
+  "road": {
+    "type": "urban",
+    "lanes": 2,
+    "speed_limit_kmh": 60,
+    "curvature": 0.0,
+    "carla_map": "Town05",
+    "npc_mode": "kinematic"
+  },
+  "weather": {
+    "condition": "clear",
+    "friction": 0.85,
+    "visibility_m": 10000
+  },
+  "ego": {
+    "s0": 0,
+    "v0": 11.111,
+    "desired_speed": 11.111,
+    "time_gap": 1.4,
+    "min_gap": 2.0,
+    "a_max": 2.8,
+    "b_comfort": 3.0,
+    "param_space": {
+      "ego_speed_ratio": null,
+      "sensor_delay": null,
+      "friction": null,
+      "cutin_time": null
+    }
+  },
+  "actors": [
+    {
+      "id": "vt_f8_04",
+      "role": "cutin",
+      "s0": 100.0,
+      "v0": 5.556,
+      "length": 4.6,
+      "lane": 1,
+      "lane_change_at": 14.94,
+      "lane_change_duration": 3.0
+    }
+  ],
+  "duration": 24.0,
+  "dt": 0.05,
+  "tags": [
+    "carla",
+    "cutin",
+    "f4",
+    "gb47025",
+    "kinematic",
+    "urban"
+  ],
+  "source": {
+    "type": "standard",
+    "ref": "GB/T 47025 表F.8 编号4",
+    "note": "CARLA 变体，场景语义不变，只改引擎适配。三条适配事实：① TM autopilot 接管会丢失 lane_change_at 切入动作（_drive_npcs 不执行），强制 scripted/kinematic；② 本适配器不做横向控制（steer 恒 0），必须用 --spawn 指定长直道出生点，否则自车冲出路面被卡住；③ 给目标车 set_target_velocity 横向分量会被轮胎摩擦吃掉（实测 3 s 切入横移不足 0.5 m），故用 kinematic 运动学摆放横向位置——目标车在标准里是规定输入而非被测对象，几何精确优先；代价是目标车无侧倾、无轮胎侧滑，报告中须注明\"目标车为运动学回放\"。"
+  },
+  "standards": [
+    "T47025-F4-01"
+  ]
+}

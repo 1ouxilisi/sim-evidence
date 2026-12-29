@@ -1,0 +1,361 @@
+{
+  "report": {
+    "title": "传祺 M8 · 中国智能汽车指数 2026 批次",
+    "source": "../审报告/传祺M8-IVISTA报告.pdf"
+  },
+  "extractor": {
+    "backend": "preset",
+    "field_dict": "m2.2"
+  },
+  "claims": [
+    {
+      "id": "C01",
+      "page": 15,
+      "quote": "在AEB功能中，能识别乘用车、快递三轮车、行人及两轮车骑行者目标物并制动刹停",
+      "claim": "AEB 识别四类目标并制动刹停",
+      "depends": [
+        "target_class_gt",
+        "init_lon_dist",
+        "rel_speed_seq",
+        "brake_start_t",
+        "stop_gap",
+        "ego_decel_seq"
+      ],
+      "provided": [],
+      "confidence": 0.95,
+      "status": "ok",
+      "notes": []
+    },
+    {
+      "id": "C02",
+      "page": 15,
+      "quote": "FCW功能的报警时间均满足要求",
+      "claim": "FCW 报警时间满足要求",
+      "depends": [
+        "warn_t",
+        "ttc_seq",
+        "rel_speed_seq",
+        "warn_threshold"
+      ],
+      "provided": [],
+      "confidence": 0.95,
+      "status": "ok",
+      "notes": []
+    },
+    {
+      "id": "C03",
+      "page": 15,
+      "quote": "系统鲁棒性选取瓦楞纸箱作为目标物，车辆能识别瓦楞纸箱并制动刹停",
+      "claim": "鲁棒性以瓦楞纸箱为目标物，可识别并制动刹停",
+      "depends": [
+        "target_class_size",
+        "brake_start_t",
+        "stop_dist",
+        "ego_decel_seq"
+      ],
+      "provided": [],
+      "confidence": 0.92,
+      "status": "ok",
+      "notes": []
+    },
+    {
+      "id": "C04",
+      "page": 15,
+      "quote": "在LSS功能中，直道偏离车道线时能保持在车道内行驶，直道驶向护栏时未与护栏发生碰撞，弯道偏离时能及时报警",
+      "claim": "LSS 三个子项均通过",
+      "depends": [
+        "lat_offset_seq",
+        "lane_geom",
+        "wheel_edge_pos_seq",
+        "guardrail_geom",
+        "warn_t"
+      ],
+      "provided": [],
+      "confidence": 0.9,
+      "status": "ok",
+      "notes": []
+    },
+    {
+      "id": "C05",
+      "page": 15,
+      "quote": "在SSS功能中，对目标车识别较早且能及时报警",
+      "claim": "SSS 对目标车识别较早且及时报警",
+      "depends": [
+        "first_detect_t",
+        "target_lat_pos_seq",
+        "warn_t"
+      ],
+      "provided": [],
+      "confidence": 0.9,
+      "status": "ok",
+      "notes": []
+    },
+    {
+      "id": "C06",
+      "page": 15,
+      "quote": "能识别静止目标车及前车切出后的静止目标车及低速快递三轮车目标车并减速刹停或跟车",
+      "claim": "行车辅助识别静止目标车、切出后静止目标车、低速三轮车并刹停或跟车",
+      "depends": [
+        "target_class_gt",
+        "init_lon_dist",
+        "rel_speed_seq",
+        "brake_start_t",
+        "ego_decel_seq",
+        "stop_gap"
+      ],
+      "provided": [],
+      "confidence": 0.93,
+      "status": "ok",
+      "notes": []
+    },
+    {
+      "id": "C07",
+      "page": 15,
+      "quote": "直道驶入弯道时能保持在车道内行驶且能识别弯道内的静止目标车",
+      "claim": "直道驶入弯道保持车道内，且能识别弯道内静止目标车",
+      "depends": [
+        "lat_offset_seq",
+        "lane_geom",
+        "target_class_gt",
+        "first_detect_t"
+      ],
+      "provided": [],
+      "confidence": 0.9,
+      "status": "ok",
+      "notes": []
+    },
+    {
+      "id": "C08",
+      "page": 15,
+      "quote": "能正确换道且能在盲区有车时抑制换道并报警",
+      "claim": "能正确换道，盲区有车时抑制换道并报警",
+      "depends": [
+        "target_lat_pos_seq",
+        "lat_offset_seq",
+        "lane_geom",
+        "warn_t"
+      ],
+      "provided": [],
+      "confidence": 0.88,
+      "status": "ok",
+      "notes": []
+    },
+    {
+      "id": "C09",
+      "page": 15,
+      "quote": "封闭场地试验乘用车目标车切入场景外通过车速为80km/h，其他场景可降速或打转向灯变道通过",
+      "claim": "领航封闭场地：乘用车切入场景通过车速 80km/h，其他场景降速或打灯变道通过",
+      "depends": [
+        "pass_speed",
+        "init_lon_dist",
+        "rel_speed_seq"
+      ],
+      "provided": [
+        "pass_speed"
+      ],
+      "confidence": 0.93,
+      "status": "ok",
+      "notes": []
+    },
+    {
+      "id": "C10",
+      "page": 15,
+      "quote": "模拟仿真试验采用规划控制的仿真方案，仿真结果与封闭场地测试结果一致性较好，场景泛化结果表现优秀",
+      "claim": "模拟仿真采用规划控制方案，与场地一致性较好，泛化优秀",
+      "depends": [
+        "sim_case_list",
+        "sim_scene_params",
+        "sim_result_fields"
+      ],
+      "provided": [],
+      "confidence": 0.92,
+      "status": "ok",
+      "notes": []
+    }
+  ],
+  "skipped": [],
+  "judged": [
+    {
+      "total": 6,
+      "got": 0,
+      "coverage": 0.0,
+      "layer": "L3",
+      "missing": [
+        "目标类别与真值标签",
+        "初始纵向距离",
+        "相对速度序列",
+        "制动起始时刻",
+        "停车时与前车间距",
+        "自车减速度序列"
+      ],
+      "missing_frame": [
+        "目标类别与真值标签",
+        "相对速度序列",
+        "自车减速度序列"
+      ],
+      "id": "C01",
+      "evidence": {}
+    },
+    {
+      "total": 4,
+      "got": 0,
+      "coverage": 0.0,
+      "layer": "L3",
+      "missing": [
+        "报警触发时刻",
+        "TTC 序列",
+        "相对速度序列",
+        "工况规定的报警阈值"
+      ],
+      "missing_frame": [
+        "TTC 序列",
+        "相对速度序列"
+      ],
+      "id": "C02",
+      "evidence": {}
+    },
+    {
+      "total": 4,
+      "got": 0,
+      "coverage": 0.0,
+      "layer": "L3",
+      "missing": [
+        "目标物类别与尺寸",
+        "制动起始时刻",
+        "停车距离",
+        "自车减速度序列"
+      ],
+      "missing_frame": [
+        "自车减速度序列"
+      ],
+      "id": "C03",
+      "evidence": {}
+    },
+    {
+      "total": 5,
+      "got": 0,
+      "coverage": 0.0,
+      "layer": "L3",
+      "missing": [
+        "横向偏移序列",
+        "车道边界与车道宽度",
+        "车轮外沿位置序列",
+        "护栏几何",
+        "报警触发时刻"
+      ],
+      "missing_frame": [
+        "横向偏移序列",
+        "车轮外沿位置序列"
+      ],
+      "id": "C04",
+      "evidence": {}
+    },
+    {
+      "total": 3,
+      "got": 0,
+      "coverage": 0.0,
+      "layer": "L3",
+      "missing": [
+        "目标首次检出时刻",
+        "目标横向位置序列",
+        "报警触发时刻"
+      ],
+      "missing_frame": [
+        "目标横向位置序列"
+      ],
+      "id": "C05",
+      "evidence": {}
+    },
+    {
+      "total": 6,
+      "got": 0,
+      "coverage": 0.0,
+      "layer": "L3",
+      "missing": [
+        "目标类别与真值标签",
+        "初始纵向距离",
+        "相对速度序列",
+        "制动起始时刻",
+        "自车减速度序列",
+        "停车时与前车间距"
+      ],
+      "missing_frame": [
+        "目标类别与真值标签",
+        "相对速度序列",
+        "自车减速度序列"
+      ],
+      "id": "C06",
+      "evidence": {}
+    },
+    {
+      "total": 4,
+      "got": 0,
+      "coverage": 0.0,
+      "layer": "L3",
+      "missing": [
+        "横向偏移序列",
+        "车道边界与车道宽度",
+        "目标类别与真值标签",
+        "目标首次检出时刻"
+      ],
+      "missing_frame": [
+        "横向偏移序列",
+        "目标类别与真值标签"
+      ],
+      "id": "C07",
+      "evidence": {}
+    },
+    {
+      "total": 4,
+      "got": 0,
+      "coverage": 0.0,
+      "layer": "L3",
+      "missing": [
+        "目标横向位置序列",
+        "横向偏移序列",
+        "车道边界与车道宽度",
+        "报警触发时刻"
+      ],
+      "missing_frame": [
+        "横向偏移序列",
+        "目标横向位置序列"
+      ],
+      "id": "C08",
+      "evidence": {}
+    },
+    {
+      "total": 3,
+      "got": 1,
+      "coverage": 0.3333333333333333,
+      "layer": "L2",
+      "missing": [
+        "初始纵向距离",
+        "相对速度序列"
+      ],
+      "missing_frame": [
+        "相对速度序列"
+      ],
+      "id": "C09",
+      "evidence": {
+        "pass_speed": "通过车速为80km/h，其他场景可降速或打转向灯"
+      }
+    },
+    {
+      "total": 3,
+      "got": 0,
+      "coverage": 0.0,
+      "layer": "L3",
+      "missing": [
+        "仿真用例清单",
+        "仿真场景参数",
+        "仿真结果字段"
+      ],
+      "missing_frame": [
+        "仿真结果字段"
+      ],
+      "id": "C10",
+      "evidence": {}
+    }
+  ],
+  "license": "pro"
+}

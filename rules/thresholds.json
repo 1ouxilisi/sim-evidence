@@ -1,0 +1,7 @@
+{
+  "min_gap_m": 0.2,
+  "ttc_min_s": 1.5,
+  "max_decel_ms2": 6.5,
+  "max_jerk_ms3": 20.0,
+  "mrm_stop_speed": 0.1
+}

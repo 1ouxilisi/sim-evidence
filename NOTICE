@@ -1,0 +1,23 @@
+sim-evidence
+Copyright 2026 sim-evidence
+
+This software is licensed under the PolyForm Noncommercial License 1.0.0.
+See LICENSE. Commercial use requires a separate license.
+
+Third-party components
+----------------------
+- CARLA Simulator (carla==0.9.15, Python client) — MIT License, © CARLA Simulator team.
+  Not redistributed here; installed from PyPI at build time.
+- The `carlasim/carla:0.9.15` container image — used as-is, not redistributed.
+
+Quoted standard text
+--------------------
+Files under rules/ contain short quotations from GB/T 47025—2026 and related
+standards, included as the basis for the judgment logic so that a reviewer can
+check each criterion against its source. Clause numbers, titles, and short
+quotations are used for technical commentary and criticism. No full text of any
+standard is redistributed here; obtain the standards from the issuing body
+(SAC/Standardization Administration of China).
+
+The software is not affiliated with, endorsed by, or approved by any standards
+body or vehicle manufacturer.

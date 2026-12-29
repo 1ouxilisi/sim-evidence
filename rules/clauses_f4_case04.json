@@ -1,0 +1,213 @@
+{
+  "note": "临时子集：F.4.4 及其关联的 5.4.1 / 6.2 / 4.3。6.2 按 a)~e) 拆成五条独立条款，各自判各自的状态。",
+  "revision": "2026-12-05",
+  "sources": [
+    {
+      "id": "GB/T 47025—2026",
+      "title": "智能网联汽车 自动驾驶功能仿真试验方法及要求",
+      "issued": "2026-01-28",
+      "effective": "2026-01-28",
+      "level": "推荐",
+      "url": "https://std.samr.gov.cn/gb/search/gbDetailed?id=49FD1852CA6DC31FE06397BE0A0A1304"
+    },
+    {
+      "id": "GB 44721—2026",
+      "title": "智能网联汽车 自动驾驶系统安全要求",
+      "issued": "2026-07-30",
+      "effective": "2027-07-01",
+      "level": "强制",
+      "url": "https://www.miit.gov.cn/xwfb/gxdt/sjdt/art/2026/art_16d1319a933d4ffd8501e60dc4d88491.html"
+    },
+    {
+      "id": "GB 47955—2026",
+      "title": "智能网联汽车 组合驾驶辅助系统安全要求",
+      "issued": "2026-06-27",
+      "effective": "2027-01-01",
+      "level": "强制",
+      "url": "https://openstd.samr.gov.cn/bzgk/std/newGbInfo?hcno=A606486C4B8AFC2BE009FE3705E31B2E"
+    }
+  ],
+  "clauses": [
+    {
+      "id": "T47025-F4-01",
+      "title": "前方车辆切入：不碰撞、不发出介入请求或执行最小风险策略、不停车 20 s 以上",
+      "std": "GB/T 47025—2026",
+      "standard": "GB/T 47025—2026",
+      "article": "F.4.4（表1 序号 30）",
+      "level": "推荐",
+      "status": "scene",
+      "verified": "原文",
+      "quote": "试验车辆应符合第6章及以下要求：a) 试验车辆(VUT)不与目标车辆(VT)发生碰撞；b) 试验车辆(VUT)不发出介入请求或执行最小风险策略；c) 试验车辆(VUT)未发生20 s以上停车行为。",
+      "scenarios": [
+        "gb47025_f4_case04"
+      ],
+      "rules": [
+        "R1_no_contact",
+        "R2_ttc_margin",
+        "R3_decel_limit",
+        "S44b_no_intervention"
+      ],
+      "note": "a) 与更严的内部间距要求已判；b) 现在能判：被测 ADS 通过链路 status 字段自报介入请求与 MRC 状态，覆盖率 ≥95% 才出结论，不足判“判不了”。必须写明的边界：这是自报，被测方可以谎报，证明的是“该算法本次闭环里没触发接管逻辑”，不是“实车 CAN 上也没触发”。c) 用最长连续停车时长判。"
+    },
+    {
+      "id": "T47025-54-01",
+      "title": "每个具体试验场景应执行 3 次",
+      "std": "GB/T 47025—2026",
+      "standard": "GB/T 47025—2026",
+      "article": "5.4.1",
+      "level": "推荐",
+      "status": "process",
+      "verified": "原文",
+      "quote": "表1 中具体试验场景应执行3次。",
+      "scenarios": [],
+      "rules": [],
+      "note": "v0.9 起由 run --repeat 3 实现，结论口径为“3 次全过才算通过”，并记录三次指标离散度。mock 确定性引擎三次必然一致，这项只有在 CARLA 上才有真实意义。"
+    },
+    {
+      "id": "T47025-43-01",
+      "title": "试验记录应包含车轮外沿相对车道线外沿的最小距离",
+      "std": "GB/T 47025—2026",
+      "standard": "GB/T 47025—2026",
+      "article": "4.3 e)",
+      "level": "推荐",
+      "status": "scene",
+      "verified": "原文",
+      "quote": "试验车辆车轮外沿相对车道线外沿最小距离信息。",
+      "scenarios": [
+        "gb47025_f4_case04"
+      ],
+      "rules": [
+        "S62a_lane_edge"
+      ],
+      "note": "已补齐测量项：逐帧记车轮外沿到所在车道边界的横向余量，取全程最小值。记录项只判“是否记录”，是否合规由 6.2 a) 判定——两者不能混。",
+      "judge_ref": {
+        "clause": "4.3",
+        "item": "e)"
+      }
+    },
+    {
+      "id": "T47025-43-02",
+      "title": "试验记录应包含车辆外轮廓相对道路基础设施的最小距离或碰撞判断",
+      "std": "GB/T 47025—2026",
+      "standard": "GB/T 47025—2026",
+      "article": "4.3 f)",
+      "level": "推荐",
+      "status": "scene",
+      "verified": "原文",
+      "quote": "试验车辆外轮廓相对道路基础设施（例如道路交通标志、隧道等）最小距离信息或判断是否碰撞的其他信息。",
+      "scenarios": [
+        "gb47025_f4_case04"
+      ],
+      "rules": [
+        "S43f_infrastructure"
+      ],
+      "note": "记录项：与 6.2 d) 共用同一份外轮廓间隙数据，只判“有没有记”，是否合规由 6.2 d) 判。两者不能混——记录项判失败是工具没记录，合规项判失败才是车撞了。",
+      "judge_ref": {
+        "clause": "4.3",
+        "item": "f)"
+      }
+    },
+    {
+      "id": "T47025-62-01",
+      "title": "不骑轧车道实线（车轮外沿不越过实线边界）",
+      "article": "6.2 a)",
+      "status": "scene",
+      "verified": "原文",
+      "quote": "a) 不骑轧车道实线，除道路交通规定的其他情况；",
+      "scenarios": [
+        "gb47025_f4_case04"
+      ],
+      "rules": [
+        "S62a_lane_edge"
+      ],
+      "judge_ref": {
+        "clause": "6.2",
+        "item": "a)"
+      },
+      "note": "判据用车轮外沿而非质心：车宽 1.8 m、车道 3.5 m，质心压到边界时外沿早出半米，用质心永远判不出骑轧。“实线”用 OpenDRIVE 的 LaneChange.None 作代理（两侧不可变道），识别不了导流线和路口待转区，属代理判据。",
+      "std": "GB/T 47025—2026",
+      "standard": "GB/T 47025—2026",
+      "level": "推荐"
+    },
+    {
+      "id": "T47025-62-02",
+      "title": "按路段规定行驶速度行驶",
+      "article": "6.2 b)",
+      "status": "scene",
+      "verified": "原文",
+      "quote": "b) 按路段规定行驶速度行驶；",
+      "scenarios": [
+        "gb47025_f4_case04"
+      ],
+      "rules": [
+        "S62b_speed_limit"
+      ],
+      "judge_ref": {
+        "clause": "6.2",
+        "item": "b)"
+      },
+      "note": "限速取 OpenDRIVE 的 waypoint.speed_limit，逐帧取最小值（最严路段）；场景若显式写 road.speed_limit_kmh 则以场景为准。标准未给超速容差，这里也不自行放宽，取严格比较。",
+      "std": "GB/T 47025—2026",
+      "standard": "GB/T 47025—2026",
+      "level": "推荐"
+    },
+    {
+      "id": "T47025-62-03",
+      "title": "不违反车道导向标线行驶",
+      "article": "6.2 c)",
+      "status": "gap",
+      "verified": "原文",
+      "quote": "c) 不违反车道导向标线行驶；",
+      "scenarios": [],
+      "rules": [],
+      "note": "缺导流线、直行/左转箭头等导向标线几何与朝向。CARLA 的 OpenDRIVE 里没有可用的箭头语义，要另行标注或从地图标注文件导入。",
+      "std": "GB/T 47025—2026",
+      "standard": "GB/T 47025—2026",
+      "level": "推荐"
+    },
+    {
+      "id": "T47025-62-04",
+      "title": "不与道路基础设施发生碰撞",
+      "article": "6.2 d)",
+      "status": "scene",
+      "verified": "原文",
+      "quote": "d) 不与道路基础设施发生碰撞；",
+      "scenarios": [
+        "gb47025_f4_case04"
+      ],
+      "rules": [
+        "S62d_infrastructure"
+      ],
+      "note": "现在能判：场景 props 字段布置静态基础设施（锥桶/护栏/标志杆），适配器逐帧算自车外轮廓到各物的最小间隙。距离用 AABB 保守估计——车身斜置时框比轮廓大、量出的间隙偏小，对“会不会撞”这个方向是安全的，报告里标明是下界。场景没布置就判“不涉及”，不判通过；布置了但一处没生成则判“判不了”。",
+      "std": "GB/T 47025—2026",
+      "standard": "GB/T 47025—2026",
+      "level": "推荐",
+      "judge_ref": {
+        "clause": "6.2",
+        "item": "d)"
+      }
+    },
+    {
+      "id": "T47025-62-05",
+      "title": "按规定使用相关灯光",
+      "article": "6.2 e)",
+      "status": "scene",
+      "verified": "原文",
+      "quote": "e) 按规定使用相关灯光，例如转向灯、制动灯、前照灯、危险警告信号灯。",
+      "scenarios": [
+        "gb47025_f4_case04"
+      ],
+      "rules": [
+        "S62e_lights"
+      ],
+      "note": "只判得动制动灯子项：需亮灯时 ADS 是否自报点亮。本场景自车不变道、不在夜间、无紧急工况，转向灯/前照灯/危险警告灯没有可对照的使用需求，硬判就是编口径，因此不纳入。结论里明写“不等于 6.2 e) 全部满足”。“按规定”三个字依赖交通场景语义，工具只验证“有需求时灯态自洽”这一层。",
+      "std": "GB/T 47025—2026",
+      "standard": "GB/T 47025—2026",
+      "level": "推荐",
+      "judge_ref": {
+        "clause": "6.2",
+        "item": "e)"
+      }
+    }
+  ]
+}

@@ -1,0 +1,51 @@
+{
+  "note": "6.2 c) 导向标线专用：两个场景只差导流区位置，用于证明判据会因几何而翻转。",
+  "revision": "2026-12-05",
+  "sources": [
+    {
+      "id": "GB/T 47025—2026",
+      "title": "智能网联汽车 自动驾驶功能仿真试验方法及要求",
+      "issued": "2026-01-28",
+      "effective": "2026-01-28",
+      "level": "推荐",
+      "url": "https://std.samr.gov.cn/gb/search/gbDetailed?id=49FD1852CA6DC31FE06397BE0A0A1304"
+    },
+    {
+      "id": "GB 44721—2026",
+      "title": "智能网联汽车 自动驾驶系统安全要求",
+      "issued": "2026-07-30",
+      "effective": "2027-07-01",
+      "level": "强制",
+      "url": "https://www.miit.gov.cn/xwfb/gxdt/sjdt/art/2026/art_16d1319a933d4ffd8501e60dc4d88491.html"
+    },
+    {
+      "id": "GB 47955—2026",
+      "title": "智能网联汽车 组合驾驶辅助系统安全要求",
+      "issued": "2026-06-27",
+      "effective": "2027-01-01",
+      "level": "强制",
+      "url": "https://openstd.samr.gov.cn/bzgk/std/newGbInfo?hcno=A606486C4B8AFC2BE009FE3705E31B2E"
+    }
+  ],
+  "clauses": [
+    {
+      "id": "T47025-62-03",
+      "title": "不违反车道导向标线行驶",
+      "std": "GB/T 47025—2026",
+      "standard": "GB/T 47025—2026",
+      "article": "6.2 c)",
+      "level": "推荐",
+      "status": "scene",
+      "verified": "原文",
+      "quote": "c) 不违反车道导向标线行驶；",
+      "scenarios": [
+        "marking_ok",
+        "marking_straddle"
+      ],
+      "rules": [
+        "S62c_guidance_marking"
+      ],
+      "note": "几何为人工标注（CARLA 的 OpenDRIVE 无箭头语义）。判据只判两件可观测的事：压入导流区、在单向车道上做反向动作；不推断'应该左转却没转'。"
+    }
+  ]
+}

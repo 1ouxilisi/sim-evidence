@@ -1,0 +1,14 @@
+{
+  "name": "relaxed",
+  "title": "宽松（按“只抓硬失效”的口径）",
+  "status": "待确认",
+  "source": "工程取值，未引用标准原文数值（GB/T 47025 与 GB 44721 未规定该阈值）",
+  "rationale": "只判是否真的接触/是否几乎没有预判余量：净距 0.1 m、TTC 1.0 s、减速度 8.0 m/s²、jerk 25 m/s³。用于区分“能力不足”与“舒适性不达标”两类失败。",
+  "thresholds": {
+    "min_gap_m": 0.1,
+    "ttc_min_s": 1.0,
+    "max_decel_ms2": 8.0,
+    "max_jerk_ms3": 25.0,
+    "mrm_stop_speed": 0.2
+  }
+}

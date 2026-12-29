@@ -1,0 +1,11 @@
+{
+  "name": "供方默认口径",
+  "client": "",
+  "revision": "0.9",
+  "effective": "2026-06-01",
+  "margin": "0.05 m",
+  "segments": [
+    {"lo": 0.7, "hi": 3.6, "theta": 0.005}
+  ],
+  "forbidden": []
+}
